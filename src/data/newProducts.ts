@@ -228,8 +228,8 @@ export const CAR_MAGNETS: GearProduct = {
   eventName: "car_magnet",
   subject: "Car magnet quote",
   noun: "magnet",
-  pageTitle: "Custom Car Magnets Australia: Printed | The Signage Shed",
-  description: "Printed car magnets on 0.8mm magnet with white vinyl and gloss laminate, rounded corners, from 290 × 220mm to 600 × 400mm. Delivered Australia-wide.",
+  pageTitle: "Custom Car Magnets Australia: From $200 | The Signage Shed",
+  description: "Custom printed car magnets from $200, delivered Australia-wide. Four sizes on 0.8mm magnet with gloss laminate. Quick quotes by email.",
   eyebrow: "Printed car magnets, delivered Australia-wide",
   heading: "Car magnets that turn your car into an ad",
   intro: "Full colour magnetic signs for car and ute doors. Put them on for work and take them off for the weekend.",
@@ -261,6 +261,10 @@ items: [
   galleryHeading: "Four sizes", galleryIncludesHero: true,
   notesHint: "Your vehicle, the size of the flat door panel, wording",
 };
+
+export const CAR_MAGNETS_FROM = Math.min(...CAR_MAGNETS.items.map((i) => i.price[0]!));
+CAR_MAGNETS.pageTitle = `Custom Car Magnets Australia: From $${CAR_MAGNETS_FROM} | The Signage Shed`;
+CAR_MAGNETS.description = `Custom printed car magnets from $${CAR_MAGNETS_FROM}, delivered Australia-wide. Four sizes on 0.8mm magnet with gloss laminate. Quick quotes by email.`;
 
 export const BUSINESS_CARDS: GearProduct = {
   slug: "business-cards",
