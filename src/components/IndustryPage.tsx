@@ -1,3 +1,4 @@
+import { jsonLdScript } from "../lib/jsonLd";
 import MockupImage from "./MockupImage";
 import MuchMore from "./MuchMore";
 import TrustStrip from "./TrustStrip";
@@ -31,7 +32,7 @@ function Hub({ industry: p }: { industry: Industry }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(ld) }} />
       <section className="relative overflow-hidden bg-charcoal text-cream">
         <div className="relative mx-auto max-w-site px-4 py-14 sm:px-6 md:py-20">
           <a

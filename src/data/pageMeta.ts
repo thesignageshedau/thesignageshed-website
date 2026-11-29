@@ -2,6 +2,7 @@
 import { FROM_PER_M2 } from "./customSize";
 import { FROM_PRICE as AFRAMES_FROM } from "./aFrames";
 import { CLOTHING_FROM_LINE, FROM_EACH_IN_TENS_TEXT } from "./clothing";
+import { CAR_MAGNETS_FROM } from "./newProducts";
 
 export const PAGE_DESCRIPTIONS: Record<string, string> = {
   posters: "Full colour posters printed on 200gsm poster paper in A3, A2, A1 and A0, for shop windows, noticeboards, menus and events. Delivered Australia-wide.",
@@ -17,7 +18,7 @@ export const PAGE_DESCRIPTIONS: Record<string, string> = {
   "crowd-barriers": "Printed fabric barrier frames (1000, 1500 or 2000mm wide) and covers for standard 2100 × 1100mm steel crowd control barriers. For events, fun runs and sports clubs.",
   "selfie-frames": "Custom printed selfie frames (photo props) in 600 × 900mm and 850 × 1200mm, printed on waterproof 5mm corrugated plastic and cut out ready to use. Delivered Australia-wide.",
   packs: "Ready-made signage packs: sponsor banner packs for sports clubs, site safety corflute and fence mesh packs for building sites, school packs, event and expo packs, and teardrop flag 3-packs. Delivered Australia-wide.",
-  "car-magnets": "Printed car magnets on 0.8mm magnet with white vinyl and gloss laminate, rounded corners, from 290 × 220mm to 600 × 400mm. Delivered Australia-wide.",
+  "car-magnets": `Custom printed car magnets from $${CAR_MAGNETS_FROM}, delivered Australia-wide. Four sizes on 0.8mm magnet with gloss laminate. Quick quotes by email.`,
   "business-cards": "Premium 350gsm and luxury 420gsm business cards, 90 × 55mm, double sided full colour, with matte, gloss or velvet soft-touch laminate. Delivered Australia-wide.",
   "printed-vinyl": `Printed self-adhesive vinyl (SAV) stickers and decals in standard or custom sizes from A4 to 1200 × 2400mm. Economy or premium white, with optional laminate. From $${FROM_PER_M2.sav} per m², delivered Australia-wide.`,
   "stretch-fabric-displays": "Stretch fabric display stands, 850 or 1200mm wide and 2000mm tall, single or double sided, with a carry case. Prices online, delivered Australia-wide.",
@@ -28,7 +29,7 @@ export const PAGE_DESCRIPTIONS: Record<string, string> = {
   "table-covers": "Custom printed fitted and loose table throws for 6ft and 8ft tables, round throws and table runners. Machine-washable. Prices online, delivered Australia-wide.",
   "pull-up-banners": "Custom printed luxury and double-sided pull up banners, 850mm or 1200mm wide, fitted and supplied with a carry bag. Prices online, delivered Australia-wide.",
   "corflute-signs": `Custom printed corflute signs in 3 standard sizes, 5mm or 3mm, single or double sided, optional eyelets. Custom sizes from $${FROM_PER_M2["corflute-5mm-single"]} per m², delivered Australia-wide.`,
-  "a-frames": "Custom printed A frame signs for cafés, shops and events. We print aluminium, insert and folding corflute sandwich boards on both sides. Prices online, delivered Australia-wide.",
+  "a-frames": `Custom printed A-frame signs from $${AFRAMES_FROM}, delivered Australia-wide. Aluminium, insert and folding corflute, printed both sides. Quick quotes by email.`,
   "gazebos": "Custom printed 3 × 3m and 6 × 3m pop up gazebos with your logo on the canopy and valances, plus optional back walls. Prices online, delivered Australia-wide.",
   "flags": "Custom printed feather and teardrop flags in three heights with pole set and 10kg heavy duty base. Single or double sided. Prices online, delivered Australia-wide.",
   "market-umbrellas": "2m × 2m square market umbrellas printed on every panel, with a 10kg heavy duty base. Prices online, delivered Australia-wide.",

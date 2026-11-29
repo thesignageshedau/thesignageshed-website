@@ -1,3 +1,4 @@
+import { jsonLdScript } from "../lib/jsonLd";
 import { HelpCta, HelpFaq, HelpHero, HelpSection } from "./HelpParts";
 import MockupGallery from "./MockupGallery";
 import MockupImage from "./MockupImage";
@@ -24,7 +25,7 @@ export default function SeoProductPage({ slug }: { slug: string }) {
   };
   return (
     <>
-      {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
+      {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(ld) }} />}
       <HelpHero eyebrow={p.eyebrow} title={p.h1}>
         <p>{p.intro}</p>
         <p className="mt-5 text-2xl font-bold text-cream">
