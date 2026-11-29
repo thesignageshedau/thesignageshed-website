@@ -1,6 +1,10 @@
-// Checks prerendered Product JSON-LD against Google's Product snippet and Merchant listing
-// required fields: name, image (crawlable local file), Offer or AggregateOffer with a numeric
-// AUD price (or unit price in priceSpecification), and no invented reviews or shipping claims.
+// Checks every prerendered application/ld+json block parses as JSON (Google's
+// "Unparsable structured data" report), and that Product / Offer / FAQPage /
+// BreadcrumbList / Organization shapes match what Google expects.
+// Product blocks are also checked against Google's Product snippet and Merchant
+// listing required fields: name, image (crawlable local file), Offer or
+// AggregateOffer with a numeric AUD price (or unit price in priceSpecification),
+// and no invented reviews or shipping claims.
 // Also checks that marked-up prices and meta/OG/Twitter "From" figures match the
 // visible "From" prices on the page.
 import { readFile, access } from "node:fs/promises";
@@ -75,8 +79,121 @@ function offerPrice(offers) {
   return null;
 }
 
+
+function ldBlocks(html) {
+  const out = [];
+  const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+  for (const m of html.matchAll(re)) {
+    if (!/type\s*=\s*["']application\/ld\+json["']/i.test(m[1])) continue;
+    out.push({ attrs: m[1], raw: m[2] });
+  }
+  return out;
+}
+
+function typesOf(obj) {
+  const typ = obj?.["@type"];
+  return typ == null ? [] : Array.isArray(typ) ? typ : [typ];
+}
+
+function itemsOf(data) {
+  if (Array.isArray(data)) return data;
+  if (data && Array.isArray(data["@graph"])) return [data, ...data["@graph"]];
+  return data ? [data] : [];
+}
+
+function priceValue(val, label, route) {
+  if (val == null || val === "") {
+    fail(route, `${label} is empty`);
+    return;
+  }
+  if (typeof val === "number") {
+    if (!Number.isFinite(val) || val < 0) fail(route, `${label} is not a valid number (${val})`);
+    return;
+  }
+  if (typeof val === "string") {
+    if (!/^\d+(\.\d+)?$/.test(val)) fail(route, `${label} has a bad price format (${val})`);
+    return;
+  }
+  fail(route, `${label} has an unexpected type (${typeof val})`);
+}
+
+function checkShape(obj, route, path) {
+  if (!obj || typeof obj !== "object") return;
+  const types = typesOf(obj);
+  for (const [k, v] of Object.entries(obj)) {
+    if (v === "" || v == null) fail(route, `${path}.${k} is empty`);
+  }
+  if (types.includes("Organization") && !obj.name) fail(route, `${path} Organization is missing name`);
+  if (types.includes("FAQPage")) {
+    const entities = Array.isArray(obj.mainEntity) ? obj.mainEntity : obj.mainEntity ? [obj.mainEntity] : [];
+    if (!entities.length) fail(route, `${path} FAQPage has no mainEntity questions`);
+    entities.forEach((q, i) => {
+      if (!typesOf(q).includes("Question")) fail(route, `${path} FAQ item ${i} is not a Question`);
+      if (!q?.name) fail(route, `${path} Question ${i} is missing name`);
+      const text = q?.acceptedAnswer?.text;
+      if (!text) fail(route, `${path} Question ${i} is missing acceptedAnswer.text`);
+    });
+  }
+  if (types.includes("BreadcrumbList")) {
+    const els = Array.isArray(obj.itemListElement) ? obj.itemListElement : [];
+    if (!els.length) fail(route, `${path} BreadcrumbList has no itemListElement`);
+    els.forEach((el, i) => {
+      const name = el?.name || el?.item?.name;
+      if (!name) fail(route, `${path} breadcrumb ${i} is missing a name`);
+    });
+  }
+  const offers = obj.offers ? (Array.isArray(obj.offers) ? obj.offers : [obj.offers]) : [];
+  if (types.includes("Product") || types.includes("ProductGroup")) {
+    // Detailed Product checks run later; here just catch empty offers early.
+    if (!offers.length) fail(route, `${path} Product is missing offers`);
+  }
+  for (const [j, off] of offers.entries()) checkShape(off, route, `${path}.offers[${j}]`);
+  if (types.includes("Offer") || types.includes("AggregateOffer")) {
+    const currency = obj.priceCurrency || obj.priceSpecification?.priceCurrency;
+    if (currency && currency !== "AUD") fail(route, `${path} priceCurrency should be AUD, got ${currency}`);
+    if ("price" in obj) priceValue(obj.price, `${path}.price`, route);
+    if ("lowPrice" in obj) priceValue(obj.lowPrice, `${path}.lowPrice`, route);
+    if ("highPrice" in obj) priceValue(obj.highPrice, `${path}.highPrice`, route);
+    const spec = obj.priceSpecification;
+    if (spec?.price != null) priceValue(spec.price, `${path}.priceSpecification.price`, route);
+  }
+}
+
+function checkAllJsonLd(html, route) {
+  const blocks = ldBlocks(html);
+  if (!blocks.length) fail(route, "no application/ld+json blocks");
+  blocks.forEach((block, i) => {
+    const raw = block.raw.trim();
+    if (!raw) {
+      fail(route, `JSON-LD block ${i} is empty`);
+      return;
+    }
+    if (raw.startsWith("&quot;") || raw.startsWith("&amp;") || raw.startsWith("&#")) {
+      fail(route, `JSON-LD block ${i} is HTML-escaped and will not parse as JSON`);
+      return;
+    }
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      fail(route, `unparsable JSON-LD block ${i} (${msg})`);
+      return;
+    }
+    for (const [j, item] of itemsOf(data).entries()) {
+      if (!item || typeof item !== "object") {
+        fail(route, `JSON-LD block ${i} item ${j} is not an object`);
+        continue;
+      }
+      if (!typesOf(item).length && !item["@graph"]) fail(route, `JSON-LD block ${i} item ${j} is missing @type`);
+      checkShape(item, route, `block ${i}`);
+    }
+  });
+}
+
 for (const route of ROUTES) {
   const html = await readFile(join(DIST, route, "index.html"), "utf8");
+  checkAllJsonLd(html, route);
   const found = products(html);
   const froms = visibleFrom(html);
   for (const p of found) {
@@ -152,8 +269,13 @@ for (const route of ROUTES) {
   }
 }
 
+{
+  const html = await readFile(join(DIST, "404.html"), "utf8");
+  checkAllJsonLd(html, "404.html");
+}
+
 if (errors.length) {
   console.error(`Product JSON-LD check failed (${errors.length}):\n` + errors.map((e) => `  - ${e}`).join("\n"));
   process.exit(1);
 }
-console.log(`Product JSON-LD ok (${ROUTES.length} pages)`);
+console.log(`Product JSON-LD ok (${ROUTES.length} pages + 404.html)`);

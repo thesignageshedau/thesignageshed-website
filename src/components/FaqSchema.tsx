@@ -1,3 +1,4 @@
+import { jsonLdScript } from "../lib/jsonLd";
 import { useEffect } from "react";
 
 /**
@@ -29,7 +30,7 @@ export default function FaqSchema({ page }: { page: string }) {
       const s = document.createElement("script");
       s.type = "application/ld+json";
       s.id = "faq-ld";
-      s.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: entities });
+      s.textContent = jsonLdScript({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: entities });
       document.head.appendChild(s);
     }, 0);
     return () => {

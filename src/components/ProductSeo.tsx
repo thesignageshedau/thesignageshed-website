@@ -1,3 +1,4 @@
+import { jsonLdScript } from "../lib/jsonLd";
 import * as CF from "../data/corfluteSigns";
 import * as AF from "../data/aFrames";
 import { ACM_SIGNS, FLAGS, RECTANGLE_FLAGS, STRETCH_FABRIC, TABLE_TOP_BANNERS, fromPrice, type GearProduct } from "../data/eventGear";
@@ -278,7 +279,7 @@ export default function ProductSeo({ slug }: { slug: Slug }) {
   };
   return (
     <section className="bg-cream" aria-labelledby={`${slug}-related`}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(ld) }} />
       <div className="mx-auto max-w-site px-4 py-8 sm:px-6">
         <h2 id={`${slug}-related`} className="text-xl">Related signage</h2>
         <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">

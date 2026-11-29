@@ -1,3 +1,4 @@
+import { jsonLdScript } from "../lib/jsonLd";
 import QuoteCta from "./QuoteCta";
 import TrustStrip from "./TrustStrip";
 import MockupImage from "./MockupImage";
@@ -233,7 +234,7 @@ export default function ClothingPage() {
         </div>
       </section>
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(ld) }} />
       <section className="bg-cream" aria-labelledby="clothing-related">
         <div className="mx-auto max-w-site px-4 py-8 sm:px-6">
           <h2 id="clothing-related" className="text-xl">
