@@ -36,13 +36,16 @@ export default function SeoProductPage({ slug }: { slug: string }) {
       </HelpHero>
       {p.image && (
         <div className="mx-auto max-w-site px-4 pt-10 sm:px-6">
-          <div className="max-w-3xl overflow-hidden rounded-xl">
-            <MockupImage mockup={p.image} sizes="(min-width: 840px) 768px, 100vw" className="h-auto w-full" eager />
-          </div>
+          <figure className="max-w-3xl">
+            <div className="overflow-hidden rounded-xl">
+              <MockupImage mockup={p.image} sizes="(min-width: 840px) 768px, 100vw" className="h-auto w-full" eager />
+            </div>
+            {p.imageCaption && <figcaption className="mt-2 text-sm text-charcoal/70">{p.imageCaption}</figcaption>}
+          </figure>
         </div>
       )}
       {p.sections.map((s) => (
-        <HelpSection key={s.id} id={s.id} title={s.title}>{s.body}</HelpSection>
+        <HelpSection key={s.id} id={s.id} title={s.title} wide={s.wide}>{s.body}</HelpSection>
       ))}
       {p.gallery && p.gallery.length > 0 && (
         <MockupGallery id={`${p.slug}-gallery`} items={p.gallery} exclude={p.image?.slug} />

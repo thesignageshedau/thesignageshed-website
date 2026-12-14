@@ -14,7 +14,7 @@ export const OG_IMAGES: Record<string, string> = {
   "table-top-banners": "Table-top banner on an expo table, with The Signage Shed logo and the words Table-top banners",
   "acm-signs": "ACM sign on a shopfront wall, with The Signage Shed logo and the words ACM signs",
   "rectangle-flags": "Rectangle flags in a park, with The Signage Shed logo and the words Rectangle flags",
-  banners: "Mesh banner on a fence, with The Signage Shed logo and the words Vinyl and mesh banners",
+  banners: "PVC vinyl banner reading Your Brand tied to a timber fence in a paddock, with The Signage Shed logo and the words PVC vinyl and fabric banners",
   delivery: "Printed gazebo over a market stall, with The Signage Shed logo and the words Delivery, Australia-wide",
   "artwork-help": "Pull up banner in an office foyer, with The Signage Shed logo and the words Artwork help",
   "check-artwork": "Corflute sign on a park fence, with The Signage Shed logo and the words Check your artwork",
