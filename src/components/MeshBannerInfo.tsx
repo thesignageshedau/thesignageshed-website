@@ -24,6 +24,10 @@ export default function MeshBannerInfo() {
               few metres away the print reads as a solid image.
             </p>
             <p>
+              More on mesh for fences, with sizes and prices, is on our{" "}
+              <a href="/mesh-banners/" className="font-semibold underline underline-offset-4 hover:text-rust">printed mesh banners page</a>.
+            </p>
+            <p>
               We print mesh vinyl with welded edges and eyelets. Want something lighter that folds away for reuse? Our{" "}
               <strong>fabric banners</strong> are printed polyester fabric with hemmed edges and stainless steel eyelets,
               priced in the table above.

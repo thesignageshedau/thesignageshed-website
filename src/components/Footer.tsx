@@ -62,6 +62,7 @@ export default function Footer() {
             <a href="/corflute-signs-australia/" className="underline underline-offset-4 hover:text-white">custom corflute signs</a>,{" "}
             <a href="/media-walls-australia/" className="underline underline-offset-4 hover:text-white">media walls and step and repeat backdrops</a>,{" "}
             <a href="/event-signage-australia/" className="underline underline-offset-4 hover:text-white">event signage</a>,{" "}
+            <a href="/mesh-banners/" className="underline underline-offset-4 hover:text-white">printed mesh banners</a>,{" "}
             <a href="/school-and-sports-club-signs/" className="underline underline-offset-4 hover:text-white">school and sports club signs</a>.
             General information only, not tax or financial advice. Excel and Google Sheets are trademarks of their owners.
           </p>
