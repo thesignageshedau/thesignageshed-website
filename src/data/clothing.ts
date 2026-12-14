@@ -1,6 +1,6 @@
 // Printed clothing: t-shirts, hoodies, trucker caps and tote bags.
-// Prices: supplier regular price inc GST ÷ 0.7, rounded up to the next $5 (source prices checked 23 Nov 2026,
-// /workspace/pricing/es-clothing-2026-11-23.csv; repriced 26 Nov 2026).
+// Prices: supplier regular price inc GST ÷ 0.8 (20% margin), rounded up to the next $5 (source prices re-checked
+// 14 Dec 2026, unchanged since 23 Nov 2026; /workspace/pricing/clothing-20pct-2026-12-14.csv).
 // Line totals are stored; unit copy uses eachText. Freight is quoted separately.
 import { DESIGN_NOTE, eachText, type Tier } from "./tiers";
 import { MOCKUPS, type Mockup } from "./mockups";
@@ -46,13 +46,13 @@ export const T_SHIRTS: ClothingProduct = {
   print: "Full front or full back up to 300 × 400mm. Left or right chest, or a small upper-back print, up to 100 × 100mm. No sleeve print.",
   artwork: "A vector PDF is best (AI or EPS is fine too). PNG or TIFF at 300 DPI with a transparent background also works. We can't print from JPG, WebP or Word or PowerPoint files.",
   mockup: MOCKUPS.v4ClothingTee,
-  tiers: [[1, 175], [3, 175], [5, 230], [10, 410], [20, 740], [50, 1685], [100, 3185]],
+  tiers: [[1, 150], [3, 150], [5, 205], [10, 355], [20, 650], [50, 1475], [100, 2785]],
   extras: [
-    { label: "Left chest, right chest, or small upper back only", total: 365 },
-    { label: "Full front or full back only", total: 410 },
-    { label: "Left chest and small upper back", total: 495 },
-    { label: "Full front and small upper back, or left chest and full back", total: 515 },
-    { label: "Full front and full back", total: 535 },
+    { label: "Left chest, right chest, or small upper back only", total: 320 },
+    { label: "Full front or full back only", total: 355 },
+    { label: "Left chest and small upper back", total: 430 },
+    { label: "Full front and small upper back, or left chest and full back", total: 450 },
+    { label: "Full front and full back", total: 470 },
   ],
 };
 
@@ -68,12 +68,12 @@ export const HOODIES: ClothingProduct = {
   print: "Full front up to 300 × 250mm, full back up to 300 × 400mm, or a left or right chest print up to 100 × 100mm. No sleeve or upper-back print.",
   artwork: T_SHIRTS.artwork,
   mockup: MOCKUPS.v4ClothingHoodie,
-  tiers: [[1, 175], [3, 400], [5, 585], [10, 1025], [20, 1870], [50, 4255], [100, 8040]],
+  tiers: [[1, 150], [3, 350], [5, 510], [10, 900], [20, 1635], [50, 3725], [100, 7035]],
   extras: [
-    { label: "Left or right chest only", total: 975 },
-    { label: "Full front or full back only", total: 1025 },
-    { label: "Left chest and full back", total: 1155 },
-    { label: "Full front and full back", total: 1210 },
+    { label: "Left or right chest only", total: 850 },
+    { label: "Full front or full back only", total: 900 },
+    { label: "Left chest and full back", total: 1010 },
+    { label: "Full front and full back", total: 1055 },
   ],
 };
 
@@ -89,7 +89,7 @@ export const CAPS: ClothingProduct = {
   print: "Front panel only, from 30 × 10mm up to 90 × 45mm. We don't print on the sides, mesh or peak.",
   artwork: T_SHIRTS.artwork,
   mockup: MOCKUPS.v4ClothingCap,
-  tiers: [[1, 175], [3, 175], [5, 185], [10, 325], [20, 585], [50, 1330], [100, 2515]],
+  tiers: [[1, 150], [3, 150], [5, 160], [10, 285], [20, 515], [50, 1165], [100, 2200]],
 };
 
 export const TOTES: ClothingProduct = {
@@ -104,8 +104,8 @@ export const TOTES: ClothingProduct = {
   print: "Front only, or front and back, up to 300 × 260mm. We don't print on the straps.",
   artwork: T_SHIRTS.artwork,
   mockup: MOCKUPS.v4ClothingTote,
-  tiers: [[1, 175], [3, 175], [5, 215], [10, 375], [20, 685], [50, 1555], [100, 2930]],
-  extras: [{ label: "Double sided, at 10", total: 430 }],
+  tiers: [[1, 150], [3, 150], [5, 190], [10, 330], [20, 600], [50, 1360], [100, 2565]],
+  extras: [{ label: "Double sided, at 10", total: 375 }],
 };
 
 export const PRODUCTS = [T_SHIRTS, HOODIES, CAPS, TOTES];
