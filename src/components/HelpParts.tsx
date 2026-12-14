@@ -20,14 +20,14 @@ export function HelpHero({ eyebrow, title, children }: { eyebrow: string; title:
 }
 
 /** One titled block of help copy. */
-export function HelpSection({ id, title, children, aside }: { id: string; title: string; children: ReactNode; aside?: ReactNode }) {
+export function HelpSection({ id, title, children, aside, wide = false }: { id: string; title: string; children: ReactNode; aside?: ReactNode; wide?: boolean }) {
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-20 py-10 sm:py-12">
       <div className={`mx-auto max-w-site px-4 sm:px-6 ${aside ? "grid gap-8 md:grid-cols-[1fr_320px] md:items-start" : ""}`}>
-        <div className="max-w-3xl">
+        <div className={wide ? "" : "max-w-3xl"}>
           <div className="rule mb-4" />
           <h2 id={`${id}-h`} className="text-3xl sm:text-4xl">{title}</h2>
-          <div className="mt-4 space-y-4 text-lg leading-relaxed [&_li]:mt-2 [&_ul]:list-disc [&_ul]:pl-6">{children}</div>
+          <div className={`mt-4 space-y-4 text-lg leading-relaxed [&_li]:mt-2 [&_ul]:list-disc [&_ul]:pl-6${wide ? " [&>p]:max-w-3xl [&>ul]:max-w-3xl" : ""}`}>{children}</div>
         </div>
         {aside}
       </div>

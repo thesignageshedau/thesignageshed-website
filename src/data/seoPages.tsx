@@ -12,6 +12,11 @@ import { BARRIERS, SEG_AFRAMES } from "./newProducts";
 import { PACKS } from "./packs";
 import { money } from "./quoteOptions";
 import { helpLink } from "../components/HelpParts";
+import CustomSizeQuote from "../components/CustomSizeQuote";
+import MeshPriceTable, { MESH_ITEMS } from "../components/MeshPriceTable";
+import { td, th } from "../components/PriceParts";
+import { FROM_PER_M2 } from "./customSize";
+import { quoteHref } from "./quoteProducts";
 
 const L = (href: string, t: string) => <a className={helpLink} href={href}>{t}</a>;
 const acmFrom = Math.min(...ACM_SIGNS.items.map((i) => i.price[0]!));
@@ -38,6 +43,11 @@ const segOne = SEG_AFRAMES.items.find((i) => i.id === "1-frame")!;
 const barrierCover = BARRIERS.items.find((i) => i.id === "cover-single")!;
 const standName = (stand: "luxury" | "double") => (stand === "luxury" ? "luxury" : "double sided");
 const asPhrase = (label: string) => label.replace(/^(Teardrop|Feather)\b/, (word) => word.toLowerCase());
+const meshItems = MESH_ITEMS;
+const meshRef = meshItems.find((i) => i.id === "mesh-2400x1600") ?? meshItems[0]!;
+const meshFrom = Math.min(...meshItems.map((i) => i.price[0]!));
+const meshLow = Math.min(...meshItems.flatMap((i) => i.price));
+const meshLastBand = `${BANNERS.bands[BANNERS.bands.length - 1]!.min} or more`;
 const ORDER_TERMS = "We'll email you a quote with freight included.";
 const deal = (rows: { price: number; note: string }[]) => rows.reduce((a, b) => (a.price <= b.price ? a : b));
 const eventDeal = deal([
@@ -64,11 +74,13 @@ export type SeoPage = {
   from: number | null; // null = price on quote
   fromNote: string;
   image?: Mockup;
+  /** Optional caption under the main image (used to label mockups). */
+  imageCaption?: string;
   quote: { product: string; size?: string; label: string };
   /** Replaces the default terms line under the hero price. */
   terms?: string;
   related: { href: string; text: string }[];
-  sections: { id: string; title: string; body: ReactNode }[];
+  sections: { id: string; title: string; body: ReactNode; wide?: boolean }[];
   faqs?: { q: string; a: string }[];
   gallery?: Mockup[];
 };
@@ -388,6 +400,92 @@ export const SEO_PAGES: SeoPage[] = [
       { q: "Can each sponsor have their own banner?", a: "Yes. The sponsor packs include one design per banner. Tell us if you need a different number and the quote confirms the price." },
       { q: "Will the flags stand on an oval?", a: "Each teardrop and feather flag includes a 10kg square base, so it stands on grass or a hard court without a spike. Take flags down in strong wind." },
       { q: "Do you install signs at the school?", a: `No. We print and deliver. We do not visit the school or the ground, and we do not install. We'll email you a quote with freight included. After you approve the quote, you pay by invoice. ${MW.TURNAROUND}` },
+    ],
+  },
+  {
+    slug: "mesh-banners",
+    title: "Printed Banner Mesh for Fences: Prices | The Signage Shed",
+    description: `Printed banner mesh for fences, sites and events, from $${meshFrom}. Prices by size and quantity, a proof before we print, delivered Australia-wide.`,
+    eyebrow: "Printed mesh banners for fences",
+    h1: "Printed banner mesh and mesh banners for fences",
+    intro: "Mesh banners are printed vinyl mesh with small holes that let wind pass through, so they suit fences, scaffolding, building sites and outdoor events. We print them in four standard sizes or a custom size, finish them with welded edges and eyelets, and deliver Australia-wide.",
+    from: meshFrom,
+    fromNote: `for 1 mesh banner, down to ${money(meshLow)} each for ${meshLastBand}`,
+    image: MOCKUPS.v4MeshBanner,
+    imageCaption: "Mockup with sample branding. Your banner is printed with your own artwork.",
+    gallery: [MOCKUPS.v4MeshBannerEvent],
+    quote: { product: "banners", size: meshItems[0]!.id, label: "mesh banners" },
+    terms: ORDER_TERMS,
+    related: [
+      { href: "/banners/", text: "Vinyl and fabric banners" },
+      { href: "/event-signage-australia/", text: "Event signage" },
+      { href: "/crowd-barriers/", text: "Crowd barrier frames and covers" },
+      { href: "/corflute-signs/", text: "Corflute signs for smaller fence signs" },
+      { href: "/delivery/", text: "How delivery works" },
+      { href: "/quote/", text: "Request a quote" },
+    ],
+    sections: [
+      { id: "prices", title: "Mesh banner prices", wide: true, body: <>
+        <p>Price each, in Australian dollars, by how many of the same banner you order. All four standard sizes have {meshItems[0]!.includes.toLowerCase()}, are printed single sided in full colour, and are priced for 1 design. Prices don't include delivery: we'll email you a quote with freight included.</p>
+        <MeshPriceTable />
+        <p>For example, a {meshRef.short} mesh banner is {money(meshRef.price[0]!)} for 1 and {money(meshRef.price[meshRef.price.length - 1]!)} each for {meshLastBand}. Custom sizes are priced by area, from ${FROM_PER_M2.mesh} per m².</p>
+        <p>You can mix products in one order, including {L("/banners/", "PVC vinyl and fabric banners")}. <a className={helpLink} href={quoteHref("banners", meshItems[0]!.id)}>Ask for a mesh banner quote</a>.</p>
+      </> },
+      { id: "why-mesh", title: "Why choose mesh for a fence", wide: true, body: <>
+        <p>A solid banner on a fence acts like a sail. Mesh is full of tiny holes, so wind passes straight through. That means less strain on the banner, the eyelets and whatever it's tied to. Up close you can see the holes. From a few metres away the print reads as a solid image.</p>
+        <p>Choose mesh for temporary fencing, scaffolding, building sites, sports grounds and outdoor events, or anywhere the weather can turn. For a wall, a shopfront or an indoor event, a solid banner usually gives the boldest colour.</p>
+        <div className="overflow-x-auto rounded-xl border-2 border-charcoal/15 bg-white">
+          <table className="w-full text-left text-base">
+            <caption className="sr-only">Mesh, PVC vinyl and fabric banners compared</caption>
+            <thead className="bg-charcoal text-cream">
+              <tr><th scope="col" className={th}>Banner</th><th scope="col" className={th}>Best for</th><th scope="col" className={th}>What it is</th></tr>
+            </thead>
+            <tbody className="divide-y divide-charcoal/10">
+              <tr><th scope="row" className={td + " font-bold"}>Mesh vinyl</th><td className={td}>Fences, scaffolding, building sites, windy spots</td><td className={td}>Perforated vinyl. Wind passes through. Welded edges and eyelets.</td></tr>
+              <tr><th scope="row" className={td + " font-bold"}>PVC vinyl</th><td className={td}>Walls, shopfronts, indoor events</td><td className={td}>Solid 510gsm blockout vinyl for the boldest colour. Hemmed edges and eyelets.</td></tr>
+              <tr><th scope="row" className={td + " font-bold"}>Fabric</th><td className={td}>Reusable banners that pack away</td><td className={td}>Lightweight polyester that folds without creasing. Hemmed edges and stainless steel eyelets.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Prices for PVC vinyl and fabric are on our {L("/banners/", "banners page")}.</p>
+      </> },
+      { id: "sizes", title: "Mesh banner sizes", body: <>
+        <p>Our standard mesh banner sizes are:</p>
+        <ul>
+          {meshItems.map((i) => <li key={i.id}>{i.short}</li>)}
+        </ul>
+        <p>Need a different size? Type your width and height below and we'll price it straight away. The price is for the banner, finished with welded edges and eyelets.</p>
+        <CustomSizeQuote
+          kinds={[{ kind: "mesh", label: "Mesh vinyl" }]}
+          defaultKind="mesh"
+          heading="Custom mesh banner size"
+          quoteSlug="banners"
+        />
+      </> },
+      { id: "finish", title: "Finish and fitting", body: <>
+        {/* TODO(Mitch): eyelet spacing (perimeter, or top and bottom only) and eyelet size are unconfirmed, so none is stated here. */}
+        <p>Every mesh banner has welded edges and eyelets, so it's finished and ready to fix to your fence. Cable ties or hooks to fix it up are not included. We print and deliver Australia-wide, and you fit the banner yourself.</p>
+        <p>Banners are printed single sided, in full colour.</p>
+      </> },
+      { id: "artwork", title: "Artwork for mesh banners", body: <>
+        <p>{BANNERS.artwork}</p>
+        <p>Bold fonts, simple layouts and strong contrast read best on mesh, because people see it from a distance and the holes break up fine detail. Put your logo and one clear message first.</p>
+        <p>Not sure your file is ready? Read our {L("/artwork-help/", "artwork help")} and the guide to {L("/guides/print-ready-artwork/", "print-ready artwork")}, or run it through the free {L("/check-artwork/", "print file checker")}.</p>
+      </> },
+      { id: "order", title: "How ordering works", body: <>
+        <p>There is no checkout on this website. Tell us the size and how many you need on the {L("/quote/", "quote form")}, and we'll email you a quote with freight included, usually within one business day. We send a digital proof before we print, and nothing is printed until you approve it in writing.</p>
+        <p>Once you approve the quote, you pay by invoice. {MW.TURNAROUND} We deliver Australia-wide, and freight is quoted to your postcode. See {L("/delivery/", "how delivery works")}.</p>
+        <p>Mesh banners also suit event fencing and barriers. See our {L("/event-signage-australia/", "event signage")} and {L("/crowd-barriers/", "crowd barrier frames and covers")}, and {L("/corflute-signs/", "corflute signs")} for smaller signs on the same fence.</p>
+      </> },
+    ],
+    faqs: [
+      { q: "What is a mesh banner, and when should I use one?", a: "A mesh banner is a printed banner made from perforated vinyl mesh. The small holes let wind pass through, so the banner puts less strain on itself, its eyelets and the fence it's tied to. Use it on fences, scaffolding, building sites and outdoor events. For walls, shopfronts and indoor events, a solid PVC vinyl banner usually gives the boldest colour." },
+      { q: "How much do mesh banners cost?", a: `A mesh banner in any of our four standard sizes is ${money(meshFrom)} for 1, and the price each drops as you order more. For example, a ${meshRef.short} mesh banner is ${money(meshRef.price[0]!)} for 1 and ${money(meshRef.price[meshRef.price.length - 1]!)} each for ${meshLastBand}. Custom sizes are priced by area, from $${FROM_PER_M2.mesh} per m². Delivery is quoted separately and included on your quote.` },
+      { q: "What sizes can I get?", a: `Our standard mesh banner sizes are ${meshItems.map((i) => i.short).join(", ")}. We can also price a custom size: type the width and height into the custom size box on this page.` },
+      { q: "How are mesh banners finished, and what do I need to fix one up?", a: "Every mesh banner has welded edges and eyelets. Cable ties or hooks are not included, so bring your own to fix it to the fence." },
+      { q: "How long does it take, and how does delivery work?", a: `${MW.TURNAROUND} We deliver Australia-wide. Freight depends on the size and weight, and we quote it to your postcode and include it on your quote.` },
+      { q: "What artwork do I need, and will I see a proof?", a: "Send your artwork at the finished size, or send your logo and wording and we'll set it up. Keep text and logos at least 50mm in from the edges. We always send a digital proof, and nothing is printed until you approve it in writing." },
+      { q: "Who puts the banner up?", a: "You do. We print and deliver Australia-wide, and the banner arrives finished with welded edges and eyelets, ready for you to fix to your fence." },
     ],
   },
 ];

@@ -109,6 +109,7 @@ type Route =
   | "media-walls-australia"
   | "event-signage-australia"
   | "school-and-sports-club-signs"
+  | "mesh-banners"
   | "shops-and-cafes"
   | "tradies"
   | "markets-and-stalls"
