@@ -190,6 +190,7 @@ const RELATED: Record<Slug, { href: string; text: string }[]> = {
     { href: "/event-signage-australia/", text: "Event signage" },
     { href: "/seg-fabric-frames/", text: "SEG fabric frames" },
     { href: "/banners/", text: "Vinyl and mesh banners" },
+    { href: "/mesh-banners/", text: "Printed mesh banners for fences" },
     { href: "/corflute-event-signs/", text: "Corflute event signs" },
   ],
   "selfie-frames": [

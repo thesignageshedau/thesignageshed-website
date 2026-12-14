@@ -327,6 +327,7 @@ export const SEO_PAGES: SeoPage[] = [
     terms: ORDER_TERMS,
     related: [
       { href: "/banners/", text: "Vinyl and mesh banners" },
+      { href: "/mesh-banners/", text: "Printed mesh banners for fences" },
       { href: "/flags/", text: "Teardrop and feather flags" },
       { href: "/media-walls/", text: "Media walls" },
       { href: "/table-covers/", text: "Table covers and runners" },
@@ -339,7 +340,7 @@ export const SEO_PAGES: SeoPage[] = [
       { id: "backdrop", title: "Backdrops, pull ups and hanging banners", body: <>
         <p>Start with the thing people see first. A {L("/media-walls/", "media wall")} is the fabric backdrop: from {money(MW.FROM_PRICE)} for a {wallCheapest.label} single sided kit, with frame and carry bag. Print a repeating logo and it works as a {L("/media-walls-australia/", "step and repeat backdrop")}. The other widths, 3m and 4m, are on that page.</p>
         <p>{L("/pull-up-banners/", "Pull up banners")} stand at the front of the booth, from {money(PB.FROM_PRICE)} for a {pullUpCheapest.size.label} {standName(pullUpCheapest.stand)} retractable banner with a carry bag. Read the width guide on our {L("/pull-up-banners-australia/", "pull up banners Australia")} page if you are choosing between 850mm and 1200mm.</p>
-        <p>{L("/banners/", "Vinyl, mesh and fabric banners")} hang on a fence, a wall or the back of a stand, from {money(bannerPrice)} for a {cheapestBanner.label}. PVC vinyl gives the boldest colour. Mesh lets wind through, so it is the one for outdoor fencing. Fabric folds without a hard crease between shows. All three are hemmed or welded, with eyelets, and printed single sided.</p>
+        <p>{L("/banners/", "Vinyl, mesh and fabric banners")} hang on a fence, a wall or the back of a stand, from {money(bannerPrice)} for a {cheapestBanner.label}. PVC vinyl gives the boldest colour. Mesh lets wind through, so it is the one for outdoor fencing: see our {L("/mesh-banners/", "printed mesh banners")}. Fabric folds without a hard crease between shows. All three are hemmed or welded, with eyelets, and printed single sided.</p>
       </> },
       { id: "table", title: "Flags and the table", body: <>
         <p>{L("/flags/", "Teardrop and feather flags")} mark the stand from across the hall or the oval, from {money(flagPrice)} for a {asPhrase(cheapestFlag.label)}. Each flag includes the pole set and a 10kg square base, so you do not need a ground spike on carpet or paving. Teardrop holds its shape in still air and suits a logo. Feather is taller and slimmer and suits a name that has to read from a distance.</p>
