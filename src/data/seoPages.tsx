@@ -409,7 +409,7 @@ export const SEO_PAGES: SeoPage[] = [
     description: `Printed banner mesh for fences, sites and events, from $${meshFrom}. Prices by size and quantity, a proof before we print, delivered Australia-wide.`,
     eyebrow: "Printed mesh banners for fences",
     h1: "Printed banner mesh and mesh banners for fences",
-    intro: "Mesh banners are printed vinyl mesh with small holes that let wind pass through, so they suit fences, scaffolding, building sites and outdoor events. We print them in four standard sizes or a custom size, finish them with welded edges and eyelets, and deliver Australia-wide.",
+    intro: "Mesh banners are printed vinyl mesh with small holes that let wind pass through, so they suit fences, scaffolding, building sites and outdoor events. We print them on 250gsm mesh in four standard sizes or a custom size, finish them with welded edges and eyelets, and deliver Australia-wide.",
     from: meshFrom,
     fromNote: `for 1 mesh banner, down to ${money(meshLow)} each for ${meshLastBand}`,
     image: MOCKUPS.v4MeshBanner,
@@ -464,8 +464,7 @@ export const SEO_PAGES: SeoPage[] = [
         />
       </> },
       { id: "finish", title: "Finish and fitting", body: <>
-        {/* TODO(Mitch): eyelet spacing (perimeter, or top and bottom only) and eyelet size are unconfirmed, so none is stated here. */}
-        <p>Every mesh banner has welded edges and eyelets, so it's finished and ready to fix to your fence. Cable ties or hooks to fix it up are not included. We print and deliver Australia-wide, and you fit the banner yourself.</p>
+        <p>We print 250gsm vinyl mesh. Every mesh banner has welded edges and eyelets every 500mm around the whole edge, so it's finished and ready to fix to your fence. Cable ties or hooks to fix it up are not included. We print and deliver Australia-wide, and you fit the banner yourself.</p>
         <p>Banners are printed single sided, in full colour.</p>
       </> },
       { id: "artwork", title: "Artwork for mesh banners", body: <>
@@ -483,7 +482,7 @@ export const SEO_PAGES: SeoPage[] = [
       { q: "What is a mesh banner, and when should I use one?", a: "A mesh banner is a printed banner made from perforated vinyl mesh. The small holes let wind pass through, so the banner puts less strain on itself, its eyelets and the fence it's tied to. Use it on fences, scaffolding, building sites and outdoor events. For walls, shopfronts and indoor events, a solid PVC vinyl banner usually gives the boldest colour." },
       { q: "How much do mesh banners cost?", a: `A mesh banner in any of our four standard sizes is ${money(meshFrom)} for 1, and the price each drops as you order more. For example, a ${meshRef.short} mesh banner is ${money(meshRef.price[0]!)} for 1 and ${money(meshRef.price[meshRef.price.length - 1]!)} each for ${meshLastBand}. Custom sizes are priced by area, from $${FROM_PER_M2.mesh} per m². Delivery is quoted separately and included on your quote.` },
       { q: "What sizes can I get?", a: `Our standard mesh banner sizes are ${meshItems.map((i) => i.short).join(", ")}. We can also price a custom size: type the width and height into the custom size box on this page.` },
-      { q: "How are mesh banners finished, and what do I need to fix one up?", a: "Every mesh banner has welded edges and eyelets. Cable ties or hooks are not included, so bring your own to fix it to the fence." },
+      { q: "How are mesh banners finished, and what do I need to fix one up?", a: "We print 250gsm vinyl mesh. Every mesh banner has welded edges and eyelets every 500mm around the whole edge. Cable ties or hooks are not included, so bring your own to fix it to the fence." },
       { q: "How long does it take, and how does delivery work?", a: `${MW.TURNAROUND} We deliver Australia-wide. Freight depends on the size and weight, and we quote it to your postcode and include it on your quote.` },
       { q: "What artwork do I need, and will I see a proof?", a: "Send your artwork at the finished size, or send your logo and wording and we'll set it up. Keep text and logos at least 50mm in from the edges. We always send a digital proof, and nothing is printed until you approve it in writing." },
       { q: "Who puts the banner up?", a: "You do. We print and deliver Australia-wide, and the banner arrives finished with welded edges and eyelets, ready for you to fix to your fence." },
