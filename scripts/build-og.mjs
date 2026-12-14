@@ -27,7 +27,7 @@ export const OG_PAGES = {
   "table-top-banners": [v4("32 Table-Top Banner"), "Table-top banners", "For 4ft and 6ft tables, delivered Australia-wide"],
   "acm-signs": [v4("33 ACM Sign"), "ACM signs", "Rigid aluminium composite, delivered Australia-wide"],
   "rectangle-flags": [v4("34 Rectangle Flags"), "Rectangle flags", "Double sided, delivered Australia-wide"],
-  banners: [v4("09 Mesh Banner"), "Vinyl & mesh banners", "Hemmed, eyeleted and delivered Australia-wide"],
+  banners: [v4("29 PVC Banner Fence"), "PVC vinyl & fabric banners", "Hemmed, eyeleted and delivered Australia-wide"],
   delivery: [v4("05 Gazebo 3x3"), "Delivery", "Australia-wide, quoted before you pay"],
   "artwork-help": [v4("02 Pull Up Banner"), "Artwork help", "Bleed, safe area, resolution and file setup"],
   "check-artwork": [v4("01 Corflute Sign"), "Check your artwork", "Free print file checker"],

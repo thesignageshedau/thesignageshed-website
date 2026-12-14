@@ -228,7 +228,7 @@ export const BANNERS: GearProduct = {
   noun: "banner",
   pageTitle: "PVC Vinyl & Fabric Banners Australia | The Signage Shed",
   description: "Printed PVC vinyl and fabric banners in popular sizes, with hemmed edges and eyelets. Prices online, delivered Australia-wide.",
-  eyebrow: "Printed vinyl and mesh banners, delivered Australia-wide",
+  eyebrow: "Printed PVC vinyl and fabric banners, delivered Australia-wide",
   heading: "PVC vinyl and fabric banners for shopfronts and events",
   intro: "Full colour banners, finished and ready to hang. Choose solid PVC vinyl for the boldest colour, or mesh when the banner goes on a fence or anywhere wind can catch it.",
   teaserTitle: "Vinyl and mesh banners",
