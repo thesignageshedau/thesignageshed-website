@@ -38,7 +38,6 @@ export const GUIDES: Guide[] = [
           rows={[
             ["Visible graphic", S850.visible.luxury, S1200.visible.luxury],
             ["Support poles", SPECS[850].poles, SPECS[1200].poles],
-            ["Luxury packed in the carry bag", SPECS[850].packed.luxury, SPECS[1200].packed.luxury],
             ["Best for", SPECS[850].bestFor, SPECS[1200].bestFor],
           ]}
         />

@@ -49,7 +49,7 @@ export const SIZES: BannerSize[] = [
   },
 ];
 
-/** Specs for each width. Artwork numbers are from our own artwork guide PDFs (public/downloads/pull-up-banners). Packed sizes and weights are from the same PDFs.
+/** Specs for each width. Artwork numbers are from our own artwork guide PDFs (public/downloads/pull-up-banners).
  *  No total stand height and no base footprint: neither is stated by the supplier or our guides. */
 export const SPECS: Record<
   850 | 1200,
@@ -57,7 +57,6 @@ export const SPECS: Record<
     poles: string;
     artworkWithBleed: string;
     safeArea: string;
-    packed: Record<Stand, string>;
     bestFor: string;
   }
 > = {
@@ -65,20 +64,12 @@ export const SPECS: Record<
     poles: "1 support pole",
     artworkWithBleed: "890 × 2,040mm",
     safeArea: "770 × 1,860mm",
-    packed: {
-      luxury: "About 930 × 190 × 100mm, 4.7kg",
-      double: "About 930 × 220 × 125mm, 6.4kg",
-    },
     bestFor: "Foyers, counters, classroom doors and small booths",
   },
   1200: {
     poles: "2 support poles",
     artworkWithBleed: "1,240 × 2,040mm",
     safeArea: "1,120 × 1,860mm",
-    packed: {
-      luxury: "About 1280 × 190 × 100mm, 6.5kg",
-      double: "About 1270 × 230 × 125mm, 9.8kg",
-    },
     bestFor: "Wide logos, longer messages and bigger stands",
   },
 };

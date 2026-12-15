@@ -75,9 +75,10 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "Can each side of a double sided banner be different?",
     a: (
       <>
-        A double sided banner has a front and a back. For artwork you send one
-        two-page PDF: page 1 is the front and page 2 is the back. Tell us about
-        your artwork on the quote form and your quote confirms the price.
+        Yes. Each side of a double sided banner can carry a different design,
+        and a different design on each side still counts as one design, with no
+        extra charge. For artwork you send one two-page PDF: page 1 is the
+        front and page 2 is the back.
       </>
     ),
   },
@@ -360,8 +361,6 @@ export default function PullUpBannersPage() {
               ["Base colour", "850mm: silver or black. 1200mm: silver", "Silver"],
               ["Support poles", "850mm: 1. 1200mm: 2", "850mm: 1. 1200mm: 2"],
               ["Warranty", "3 years on the stand", "3 years on the stand"],
-              ["Packed, 850mm", SPECS[850].packed.luxury, SPECS[850].packed.double],
-              ["Packed, 1200mm", SPECS[1200].packed.luxury, SPECS[1200].packed.double],
               ["Price from", aud(S850.price.luxury), aud(S850.price.double)],
             ]}
           />
@@ -371,6 +370,11 @@ export default function PullUpBannersPage() {
             stand, where people see one side. Choose <strong>double sided</strong>{" "}
             for the middle of a room, a walkway or a shopfront, where people
             walk past from both directions.
+          </p>
+          <p className="mt-3 max-w-3xl text-lg leading-relaxed">
+            Each side of a double sided banner can carry a different design. A
+            different design on each side still counts as one design, with no
+            extra charge.
           </p>
         </div>
       </section>
@@ -388,7 +392,6 @@ export default function PullUpBannersPage() {
             rows={[
               ["Visible graphic", S850.visible.luxury, S1200.visible.luxury],
               ["Support poles", SPECS[850].poles, SPECS[1200].poles],
-              ["Luxury packed in the carry bag", SPECS[850].packed.luxury, SPECS[1200].packed.luxury],
               ["Best for", SPECS[850].bestFor, SPECS[1200].bestFor],
             ]}
           />
