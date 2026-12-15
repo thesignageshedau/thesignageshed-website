@@ -65,7 +65,7 @@ export default function QuotePage() {
             {artworkNote && (
               <p className="rounded-md border-2 border-charcoal/15 bg-cream px-4 py-3 text-sm">
                 <span className="font-bold">Artwork check:</span> {artworkNote}. We'll include this with your request.
-                You can attach the file on this form, paste a link, or reply to our quote email with it attached.
+                You can attach the file on this form or paste a link.
               </p>
             )}
 
@@ -77,6 +77,7 @@ export default function QuotePage() {
                   n={i + 1}
                   fromUrl={i === 0}
                   orderNote={i === 0 ? orderNote : ""}
+                  hidePricedEstimate={items.length === 1}
                   onChange={i === 0 ? (product, size) => setFirst({ product, size }) : undefined}
                   onRemove={i > 0 ? () => setItems((xs) => xs.filter((x) => x !== k)) : undefined}
                   onEstimate={(v, product) => setEstimates((e) => (e[k]?.v === v && e[k]?.product === product ? e : { ...e, [k]: { v, product } }))}

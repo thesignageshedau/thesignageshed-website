@@ -264,7 +264,7 @@ export function DeliveryFields() {
     <fieldset className="grid gap-4 sm:grid-cols-2">
       <legend className="mb-3 font-display text-xl tracking-wide">Delivery</legend>
       <p className="-mt-1 text-sm text-charcoal/80 sm:col-span-2">
-        We deliver Australia-wide and quote freight from your postcode.{" "}
+        We quote freight from your postcode.{" "}
         <a className="font-semibold text-rust-dark underline" href="/delivery/">How delivery works</a>
       </p>
       <input type="hidden" name="Delivery state" value={state} />
@@ -345,12 +345,7 @@ export function ArtworkFields({ notesHint, checkHref = "/check-artwork/" }: { no
         Artwork link <span className="font-normal text-charcoal/70">(optional)</span>
         <input name="Artwork link" type="url" placeholder="Google Drive, WeTransfer or Dropbox link" className={input} />
         <span className="mt-1 block text-xs font-normal text-charcoal/70">
-          Prefer a link, or is the file over 10 MB? Paste it here. You can also reply to our quote email with your files,
-          or email{" "}
-          <a className="font-semibold text-rust-dark underline" href={`mailto:${QUOTE_EMAIL}`}>
-            {QUOTE_EMAIL}
-          </a>
-          .{" "}
+          Prefer a link, or is the file over 10 MB? Paste it here.
           <a className="font-semibold text-rust-dark underline" href={checkHref}>
             Check your artwork first
           </a>
@@ -698,11 +693,14 @@ export function quotePayload(form: HTMLFormElement): Record<string, string> {
   return out;
 }
 
-/** "How many designs?" (sent as "Number of designs" in the FormSubmit email). */
-export function DesignsField({ prefix = "" }: { prefix?: string }) {
+/** "How many different designs?" (sent as "Number of designs" in the FormSubmit email).
+ *  Shown only when the quantity is more than 1. Otherwise nothing is rendered, so no stale number
+ *  can be submitted, and the email gets "1" (the payload defaults a missing value to 1). */
+export function DesignsField({ prefix = "", quantity = 1 }: { prefix?: string; quantity?: number }) {
+  if (!(quantity > 1)) return null;
   return (
     <label className={label}>
-      Number of different designs/artworks <span className="font-normal text-charcoal/70">(optional)</span>
+      How many different designs? <span className="font-normal text-charcoal/70">(optional)</span>
       <input
         name={`${prefix}Number of designs`}
         type="number"
