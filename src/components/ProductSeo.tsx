@@ -1,12 +1,13 @@
 import { jsonLdScript } from "../lib/jsonLd";
 import * as CF from "../data/corfluteSigns";
 import * as AF from "../data/aFrames";
+import * as PB from "../data/pullUpBanners";
 import { ACM_SIGNS, FLAGS, RECTANGLE_FLAGS, STRETCH_FABRIC, TABLE_TOP_BANNERS, fromPrice, type GearProduct } from "../data/eventGear";
 import { LIGHTBOX, BIG_HEADS, SEG_AFRAMES, BARRIERS, SELFIE_FRAMES, CAR_MAGNETS, BUSINESS_CARDS, PRINTED_VINYL, POSTERS, FOAM_PVC, WINDOW_CLINGS, X_BANNERS, FABRIC_CUBES, PRINTED_CHAIRS, ARCH_BANNERS } from "../data/newProducts";
 import { FROM_PER_M2 } from "../data/customSize";
 import { OG_IMAGES } from "../data/ogImages";
 
-export const SEO_SLUGS = ["corflute-signs", "a-frames", "flags", "stretch-fabric-displays", "table-top-banners", "acm-signs", "rectangle-flags", "lightbox-displays", "big-head-cutouts", "seg-fabric-frames", "crowd-barriers", "selfie-frames", "car-magnets", "business-cards", "printed-vinyl", "posters", "foam-pvc-signs", "window-clings", "x-banner-stands", "fabric-display-cubes", "printed-chairs", "arch-banners"] as const;
+export const SEO_SLUGS = ["pull-up-banners", "corflute-signs", "a-frames", "flags", "stretch-fabric-displays", "table-top-banners", "acm-signs", "rectangle-flags", "lightbox-displays", "big-head-cutouts", "seg-fabric-frames", "crowd-barriers", "selfie-frames", "car-magnets", "business-cards", "printed-vinyl", "posters", "foam-pvc-signs", "window-clings", "x-banner-stands", "fabric-display-cubes", "printed-chairs", "arch-banners"] as const;
 type Slug = (typeof SEO_SLUGS)[number];
 const gearPrices = (g: GearProduct) => g.items.flatMap((i) => [i.price[0]!, ...(i.priceWithAddon ? [i.priceWithAddon[0]!] : [])]);
 const SITE = "https://thesignageshed.au";
@@ -67,6 +68,7 @@ function perM2Offer(pricePerM2: number, url: string) {
 }
 
 const prices: Record<Slug, number[]> = {
+  "pull-up-banners": PB.SIZES.flatMap((s) => [s.price.luxury, s.price.double]),
   "corflute-signs": CF.SIZES.flatMap((s) => CF.THICKNESSES.flatMap((t) => [s.price[t.id].single.upTo5, s.price[t.id].double.upTo5])),
   "a-frames": AF.ITEMS.filter((i) => !i.replacement).map((i) => i.price[0]),
   flags: FLAGS.items.map((i) => i.price[0]),
@@ -92,6 +94,10 @@ const prices: Record<Slug, number[]> = {
 };
 
 const INFO: Record<Slug, { name: string; description: string }> = {
+  "pull-up-banners": {
+    name: "Custom printed pull up banners (retractable banners)",
+    description: "Luxury and double sided pull up banners, also called retractable, roll up or pop up banners. 850mm or 1200mm wide with a 2000mm tall visible graphic, printed in full colour, with a carry bag. Delivered Australia-wide.",
+  },
   "corflute-signs": {
     name: "Custom printed corflute signs",
     description: "Corflute signs printed on premium Australian-made 5mm or 3mm corflute, in 600 × 450mm, 600 × 900mm and 900 × 1200mm, single or double sided, delivered Australia-wide.",
@@ -126,6 +132,12 @@ const INFO: Record<Slug, { name: string; description: string }> = {
 };
 
 const RELATED: Record<Slug, { href: string; text: string }[]> = {
+  "pull-up-banners": [
+    { href: "/guides/pull-up-banner-size/", text: "Pull up banner size guide" },
+    { href: "/event-signage-australia/", text: "Event signage" },
+    { href: "/media-walls/", text: "Media walls" },
+    { href: "/flags/", text: "Teardrop and feather flags" },
+  ],
   "corflute-signs": [
     { href: "/corflute-signs-australia/", text: "Custom corflute signs" },
     { href: "/corflute-event-signs/", text: "Corflute event signs" },
@@ -153,6 +165,7 @@ const RELATED: Record<Slug, { href: string; text: string }[]> = {
     { href: "/table-top-banners/", text: "Table-top banners" },
   ],
   "table-top-banners": [
+    { href: "/guides/pull-up-banner-size/", text: "Pull up banner size guide" },
     { href: "/table-covers/", text: "Table covers" },
     { href: "/pull-up-banners/", text: "Pull up banners" },
     { href: "/stretch-fabric-displays/", text: "Stretch fabric displays" },
@@ -229,6 +242,7 @@ const RELATED: Record<Slug, { href: string; text: string }[]> = {
     { href: "/a-frames/", text: "A-frame signs" },
   ],
   "x-banner-stands": [
+    { href: "/guides/pull-up-banner-size/", text: "Pull up banner size guide" },
     { href: "/pull-up-banners/", text: "Pull up banners" },
     { href: "/stretch-fabric-displays/", text: "Stretch fabric displays" },
     { href: "/table-covers/", text: "Table covers" },

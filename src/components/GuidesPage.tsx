@@ -1,4 +1,5 @@
-import { HelpCta, HelpHero, HelpSection } from "./HelpParts";
+import { HelpCta, HelpFaq, HelpHero, HelpSection } from "./HelpParts";
+import { quoteHref } from "../data/quoteProducts";
 import { GUIDES } from "../data/guides";
 
 export function GuidesIndex() {
@@ -36,8 +37,9 @@ export function GuidePage({ slug }: { slug: string }) {
       {g.sections.map((s) => (
         <HelpSection key={s.id} id={s.id} title={s.title}>{s.body}</HelpSection>
       ))}
+      {g.faqs && <HelpFaq faqs={g.faqs} />}
       <HelpCta title="Get a price for your job">
-        <a href="/quote/" className="btn-rust" data-track={`guide-${g.slug}-quote`}>Get a quote</a>
+        <a href={g.quoteProduct ? quoteHref(g.quoteProduct) : "/quote/"} className="btn-rust" data-track={`guide-${g.slug}-quote`}>Get a quote</a>
         <a href="/guides/" className="btn-ghost-light">More guides</a>
       </HelpCta>
     </>

@@ -1,36 +1,97 @@
 import type { ReactNode } from "react";
 import { helpLink } from "../components/HelpParts";
+import SpecTable from "../components/SpecTable";
+import { aud } from "./mediaWalls";
+import { ARTWORK_RULES, SIZES, SPECS, eachFor } from "./pullUpBanners";
 
-export type Guide = { slug: string; title: string; summary: string; sections: { id: string; title: string; body: ReactNode }[] };
+export type Guide = {
+  slug: string;
+  title: string;
+  /** Title tag, when it should differ from the page heading. */
+  seoTitle?: string;
+  summary: string;
+  sections: { id: string; title: string; body: ReactNode }[];
+  faqs?: { q: string; a: ReactNode }[];
+  /** Quote form product slug for the closing button. */
+  quoteProduct?: string;
+};
+const S850 = SIZES.find((s) => s.width === 850)!;
+const S1200 = SIZES.find((s) => s.width === 1200)!;
 const L = (href: string, t: string) => <a className={helpLink} href={href}>{t}</a>;
 
 export const GUIDES: Guide[] = [
   {
     slug: "pull-up-banner-size",
     title: "What size pull up banner do I need?",
-    summary: "850mm or 1200mm wide, single or double sided: how to pick the right pull up banner for your space.",
+    seoTitle: "Pull Up Banner Size: 850 vs 1200mm Guide | The Signage Shed",
+    summary: "850mm or 1200mm wide, single or double sided: how to pick the right pull up banner size for your space, with the artwork size and prices.",
+    quoteProduct: "pull-up-banners",
     sections: [
+      { id: "answer", title: "Quick answer", body: <>
+        <p>Most people choose an <strong>850 × 2000mm</strong> pull up banner, which fits foyers, counters, classroom doors and small expo booths. Choose <strong>1200 × 2000mm</strong> if you have a wide logo, a longer message or a bigger stand. Both have a 2000mm tall visible graphic, and the stand adds the base.</p>
+        <p>A pull up banner is also called a retractable banner, roll up banner or pop up banner. The sizes below are the same whichever name you search for. Our {L("/pull-up-banners/", "pull up banners")} start at {aud(S850.price.luxury)}.</p>
+      </> },
       { id: "sizes", title: "The two sizes we print", body: <>
-        <p>We print pull up banners in two sizes, and both stand 2000mm tall:</p>
+        <SpecTable
+          caption="The two pull up banner widths"
+          head={["", "850 × 2000mm", "1200 × 2000mm"]}
+          rows={[
+            ["Visible graphic", S850.visible.luxury, S1200.visible.luxury],
+            ["Support poles", SPECS[850].poles, SPECS[1200].poles],
+            ["Best for", SPECS[850].bestFor, SPECS[1200].bestFor],
+          ]}
+        />
+        <p>Both sizes come as a luxury (single sided) or a double sided stand. The 850mm luxury stand has a silver or black base. The other stands have a silver base.</p>
+      </> },
+      { id: "height", title: "What the 2000mm means", body: <>
+        <p>The 2000mm is the height of the visible graphic, the part with your artwork on it. The stand adds the base, so it stands a little taller than 2000mm. At that height the top of the banner sits above head height, so a logo placed up high can be seen across a room.</p>
+      </> },
+      { id: "choose", title: "850mm or 1200mm: which fits?", body: <>
         <ul>
-          <li><strong>850 × 2000mm</strong> is the standard size. It fits most spaces.</li>
-          <li><strong>1200 × 2000mm</strong> gives you more room for your message. It suits bigger stands, wide logos and artwork with a lot to say.</li>
+          <li><strong>Choose 850mm</strong> for a foyer, a counter, a classroom door or a small booth. It is the narrower stand and the easier fit in a tight spot.</li>
+          <li><strong>Choose 1200mm</strong> for a wide logo, a longer message or a bigger stand. It gives your message more room.</li>
         </ul>
-        <p>At 2000mm tall, the top of the banner stands above head height, so a logo placed up high can be seen across a room.</p>
+        <p>If you are using two banners side by side, think about how the artwork lines up. Matching layouts look tidy and read as one display.</p>
       </> },
       { id: "space", title: "Measure your space first", body: <>
-        <p>Before you choose, measure the spot where the banner will stand. Leave room for people to walk past and for the base, which sits a little deeper than the banner itself. In a tight foyer or beside a door, the narrower 850mm is the easier fit.</p>
-        <p>If you're using more than one banner side by side, think about how the artwork lines up. Matching layouts look tidy and read as one display.</p>
+        <p>Before you choose, check these:</p>
+        <ul>
+          <li>The width of the spot where the banner will stand.</li>
+          <li>Room for people to walk past it.</li>
+          <li>Which direction people approach from.</li>
+          <li>Whether it will stand beside a door, a counter or another banner.</li>
+        </ul>
+        <p>In a tight foyer or beside a door, the narrower 850mm is the easier fit.</p>
+      </> },
+      { id: "artwork", title: "Artwork size, bleed and safe area", body: <>
+        <p>These numbers come from our own artwork guides. Double sided stands use the same sizes for the front and the back.</p>
+        <SpecTable
+          caption="Pull up banner artwork size, bleed and safe area"
+          head={["", "850mm wide", "1200mm wide"]}
+          rows={[
+            ["Artwork including bleed", SPECS[850].artworkWithBleed, SPECS[1200].artworkWithBleed],
+            ["Finished visible size", S850.visible.luxury, S1200.visible.luxury],
+            ["Bleed", ARTWORK_RULES.bleed, ARTWORK_RULES.bleed],
+            ["Safe area", SPECS[850].safeArea, SPECS[1200].safeArea],
+            ["Safe area margins", ARTWORK_RULES.safeMargin, ARTWORK_RULES.safeMargin],
+            ["Base zone", ARTWORK_RULES.baseZone, ARTWORK_RULES.baseZone],
+          ]}
+        />
+        <p>Put your logo and key message in the top part, where people look first. Keep the bottom 100mm to background only, because it sits low near the base. Our {L("/artwork-help/#guides", "artwork guides")} and templates have the exact numbers for each stand, and you can run your file through the {L("/check-artwork/?product=pull-up-banners", "artwork checker")} before you send it.</p>
       </> },
       { id: "sides", title: "Single or double sided?", body: <>
-        <p>A <strong>Luxury</strong> stand has one printed banner, so it suits a spot against a wall or at the back of your stand. A <strong>double sided</strong> stand has a banner rolling out of each side of the base, so people see your message from both directions. That suits the middle of a room, a walkway or a shopfront.</p>
+        <p>A <strong>luxury</strong> stand has one printed banner, so it suits a spot against a wall, a counter or the back of a stand. A <strong>double sided</strong> stand has a banner rolling out of each side of the base, so people see your message from both directions. That suits the middle of a room, a walkway or a shopfront.</p>
       </> },
       { id: "price", title: "What it costs", body: <>
-        <p>Luxury banners are $215 for 850 × 2000mm and $285 for 1200 × 2000mm. Double sided banners are $315 and $425. Every banner is printed in full colour on tear-resistant, low-curl blockout PVC and comes with a carry bag. Prices include everything except delivery, the price each drops as your quantity grows.</p>
+        <p>Luxury banners are {aud(S850.price.luxury)} for 850 × 2000mm and {aud(S1200.price.luxury)} for 1200 × 2000mm. Double sided banners are {aud(S850.price.double)} and {aud(S1200.price.double)}. Prices are per stand and include the stand, the print and a carry bag. Delivery is extra, and we quote it to your postcode.</p>
+        <p>Luxury banners cost less each as the quantity grows: at 10, the price each is {aud(eachFor(S850, "luxury", 10))} for 850mm and {aud(eachFor(S1200, "luxury", 10))} for 1200mm. Every quantity price is in the {L("/pull-up-banners/#prices", "pull up banner prices")} table.</p>
       </> },
-      { id: "artwork", title: "Artwork tips", body: <>
-        <p>Keep the bottom 100mm to background only, because it sits low near the base. Put your logo and key message in the top half, where people actually look. Our {L("/artwork-help/#guides", "artwork guides")} have the exact bleed and safe area for each size, and you can see the full range on our {L("/pull-up-banners/", "pull up banners page")}.</p>
-      </> },
+    ],
+    faqs: [
+      { q: "What is the standard pull up banner size?", a: <>The most common size is 850 × 2000mm. We also print 1200 × 2000mm for wider artwork.</> },
+      { q: "What size is the graphic file?", a: <>For 850mm wide, {SPECS[850].artworkWithBleed} including bleed. For 1200mm wide, {SPECS[1200].artworkWithBleed} including bleed. The finished visible size is 850 × 2000mm or 1200 × 2000mm.</> },
+      { q: "Is a roll up banner the same size?", a: <>Yes. Roll up, retractable, pop up and pull up banner are different names for the same kind of stand, so the same sizes apply.</> },
+      { q: "Does the stand add height?", a: <>Yes. The 2000mm is the visible graphic. The stand adds the base, so it stands a little taller than that.</> },
     ],
   },
   {

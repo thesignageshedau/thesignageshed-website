@@ -13,7 +13,7 @@ export const ROUTES = [
   "market-umbrellas", "banners", "stretch-fabric-displays", "table-top-banners", "acm-signs", "rectangle-flags", "lightbox-displays", "big-head-cutouts", "seg-fabric-frames", "crowd-barriers", "selfie-frames", "car-magnets", "business-cards", "printed-vinyl", "posters", "foam-pvc-signs", "window-clings", "x-banner-stands", "fabric-display-cubes", "printed-chairs", "arch-banners", "clothing", "packs", "quote", "check-artwork", "for-sign-shops", "delivery", "faq", "artwork-help", "about",
   "guides", "guides/pull-up-banner-size", "guides/corflute-vs-rigid-signs", "guides/print-ready-artwork",
   "cafe-a-frame-signs", "corflute-event-signs", "shop-window-wall-signs",
-  "pull-up-banners-australia", "corflute-signs-australia", "media-walls-australia", "event-signage-australia", "school-and-sports-club-signs", "mesh-banners", "shops-and-cafes", "tradies", "markets-and-stalls", "clubs-and-teams",
+  "corflute-signs-australia", "media-walls-australia", "event-signage-australia", "school-and-sports-club-signs", "mesh-banners", "shops-and-cafes", "tradies", "markets-and-stalls", "clubs-and-teams",
   "refund-policy", "privacy-policy", "terms", "quote-thanks",
 ];
 const TYPES = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".json": "application/json", ".mjs": "text/javascript", ".pdf": "application/pdf", ".ico": "image/x-icon", ".mp4": "video/mp4", ".webmanifest": "application/manifest+json" };
@@ -97,7 +97,7 @@ server.close();
 }
 
 // Renamed pages: static redirect stubs so old links (and the GitHub Pages file server) land on the new page.
-for (const [from, to] of [["expandable-seg-a-frames", "seg-fabric-frames"], ["barrier-covers", "crowd-barriers"]]) {
+for (const [from, to] of [["expandable-seg-a-frames", "seg-fabric-frames"], ["barrier-covers", "crowd-barriers"], ["pull-up-banners-australia", "pull-up-banners"]]) {
   const dir = join(DIST, from);
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, "index.html"), `<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="https://thesignageshed.au/${to}/"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/${to}/"><script>location.replace("/${to}/"+location.search+location.hash)</script><a href="/${to}/">This page has moved</a>`);

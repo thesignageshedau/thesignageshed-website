@@ -40,6 +40,7 @@ import ForSignShopsPage from "./components/ForSignShopsPage";
 import QuotePage from "./components/QuotePage";
 import NotFound from "./components/NotFound";
 import { PAGE_DESCRIPTIONS } from "./data/pageMeta";
+import { FROM_PRICE as PB_FROM_PRICE } from "./data/pullUpBanners";
 import { FROM_PRICE as AFRAMES_FROM } from "./data/aFrames";
 import { OG_IMAGES } from "./data/ogImages";
 import QuoteThanks from "./components/QuoteThanks";
@@ -104,7 +105,6 @@ type Route =
   | "cafe-a-frame-signs"
   | "corflute-event-signs"
   | "shop-window-wall-signs"
-  | "pull-up-banners-australia"
   | "corflute-signs-australia"
   | "media-walls-australia"
   | "event-signage-australia"
@@ -166,7 +166,7 @@ function isUnknownRoute(): boolean {
 /** Old home page anchors for the sign shop content now live on #/for-sign-shops. */
 export const SIGN_SHOP_SECTIONS = ["products", "free", "etsy", "why"];
 /** Renamed pages: old path -> new path (kept so old links still land on the right page). */
-const RENAMED: Record<string, string> = { "expandable-seg-a-frames": "seg-fabric-frames", "barrier-covers": "crowd-barriers" };
+const RENAMED: Record<string, string> = { "expandable-seg-a-frames": "seg-fabric-frames", "barrier-covers": "crowd-barriers", "pull-up-banners-australia": "pull-up-banners" };
 function routeFromHash(): Route | null {
   const old = window.location.pathname.match(/^\/([a-z-]+)\/?$/)?.[1];
   if (old && RENAMED[old]) history.replaceState(null, "", `/${RENAMED[old]}/${window.location.search}${window.location.hash}`);
@@ -176,7 +176,7 @@ function routeFromHash(): Route | null {
 const PAGE_TITLES: Partial<Record<Route, string>> = {
   "media-walls": "Media Walls Australia: Printed Backdrops | The Signage Shed",
   "table-covers": "Printed Table Covers & Throws Australia | The Signage Shed",
-  "pull-up-banners": "Pull Up Banners Australia: Printed | The Signage Shed",
+  "pull-up-banners": "Pull Up Banners Australia: From $" + PB_FROM_PRICE + " | The Signage Shed",
   "corflute-signs": "Corflute Signs Australia: Custom Printed | The Signage Shed",
   "a-frames": `A-Frame Signs Australia: From $${AFRAMES_FROM} | The Signage Shed`,
   gazebos: GAZEBOS.pageTitle,
@@ -212,7 +212,7 @@ const PAGE_TITLES: Partial<Record<Route, string>> = {
   delivery: "Delivery Australia-wide: How It Works | The Signage Shed",
   "artwork-help": "Artwork Help: Bleed, Resolution & Files | The Signage Shed",
   guides: "Buying Guides: Signs, Banners and Artwork | The Signage Shed",
-  ...Object.fromEntries(GUIDES.map((g) => [`guides/${g.slug}`, `${g.title} | The Signage Shed`.length <= 60 ? `${g.title} | The Signage Shed` : g.title])),
+  ...Object.fromEntries(GUIDES.map((g) => [`guides/${g.slug}`, g.seoTitle ?? (`${g.title} | The Signage Shed`.length <= 60 ? `${g.title} | The Signage Shed` : g.title)])),
   quote: "Request a Quote: Printed Signage | The Signage Shed",
   ...Object.fromEntries(INDUSTRY_HUBS.map((p) => [p.slug, p.title])),
   ...Object.fromEntries(SEO_PAGES.map((p) => [p.slug, p.title])),

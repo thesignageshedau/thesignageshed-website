@@ -174,54 +174,6 @@ export const SEO_PAGES: SeoPage[] = [
     ],
   },
   {
-    slug: "pull-up-banners-australia",
-    title: "Retractable Pull Up Banners Australia | The Signage Shed",
-    description: `Retractable pull up banners for Australia, luxury or double sided, 850mm or 1200mm wide, with a carry bag. From $${PB.FROM_PRICE}. We'll email you a quote with freight included.`,
-    eyebrow: "Pull up banners and retractable banners",
-    h1: "Pull up banners and retractable banners for Australia",
-    intro: "A pull up banner is a retractable banner: the graphic rolls into the base, and you pull it up on a pole when you arrive. We print them for shops, expos, clubs and schools anywhere in Australia, and we deliver to the address you give us.",
-    from: PB.FROM_PRICE,
-    fromNote: `for ${pullUpCheapest.size.label.startsWith("8") ? "an" : "a"} ${pullUpCheapest.size.label} ${standName(pullUpCheapest.stand)} pull up banner`,
-    image: MOCKUPS.v4PullUp,
-    gallery: [MOCKUPS.v4PullUpDouble, MOCKUPS.v4PullUpScale],
-    quote: { product: "pull-up-banners", size: "850x2000", label: "pull up banner" },
-    terms: ORDER_TERMS,
-    related: [
-      { href: "/pull-up-banners/", text: "Pull up banner prices and templates" },
-      { href: "/guides/pull-up-banner-size/", text: "Which pull up banner size" },
-      { href: "/event-signage-australia/", text: "Event signage for expos" },
-      { href: "/quote/", text: "Request a quote" },
-    ],
-    sections: [
-      { id: "stands", title: "Luxury or double sided", body: <>
-        <p>We print two stands, and both are 2000mm tall. A luxury pull up banner has one graphic. It suits a wall, a reception counter or the back of a stand. A double sided retractable banner rolls a graphic out of each side, so people read it from both directions in a walkway, a shopfront or the middle of a room.</p>
-        <p>Choose 850mm wide when the space is tight: a foyer, a classroom door or a small expo booth. Choose 1200mm wide when the logo is wide or the message needs another line. Our {L("/guides/pull-up-banner-size/", "pull up banner size guide")} walks through that choice, and every quantity break is on the {L("/pull-up-banners/", "pull up banners page")}.</p>
-        <p>One design, including the stand, the print and a carry bag:</p>
-        <ul>
-          {PB.SIZES.map((s) => (
-            <li key={s.id}><strong>{s.label} luxury:</strong> {money(s.price.luxury)}. <strong>Double sided:</strong> {money(s.price.double)}.</li>
-          ))}
-        </ul>
-        <p>{PB.MATERIAL} The 850mm luxury stand can have a silver or black base. The other sizes come with a silver base, at the same price.</p>
-      </> },
-      { id: "artwork", title: "Where it works, and the artwork", body: <>
-        <p>Use a retractable banner where people are close enough to read a headline: a counter, a market stall under cover, a school hall, a club presentation or the front of an expo stand. It packs into the carry bag, so the same banner can move from the shop one week to an event the next. Keep it indoors or under cover. Outside, the graphic catches the wind and the stand can tip.</p>
-        <p>Put the logo and the main line in the top half, where people look. Leave the bottom 100mm as background only, because it sits low beside the base. Send print-ready artwork at the finished size, or send your logo and wording and we will set it up. We email a digital proof, and nothing is printed until you approve that proof in writing.</p>
-        <p>Bleed and safe area for each stand are on our {L("/artwork-help/", "artwork help")} page. You can check a PDF, JPG or PNG in the free {L("/check-artwork/", "print file checker")} before you send it.</p>
-      </> },
-      { id: "order", title: "How to order a pull up banner", body: <>
-        <p>There is no checkout on this website. Tell us the width, the stand and how many you need on the {L("/quote/", "quote form")}. We'll email you a quote with freight included, usually within one business day. You can add {L("/corflute-signs/", "corflute")}, a {L("/flags/", "flag")} or a {L("/table-covers/", "table cover")} to the same quote.</p>
-        <p>Once you approve the quote, you pay by invoice. {MW.TURNAROUND} We print and deliver. We do not visit your premises and we do not install the banner. You stand it up yourself. If you are kitting out a whole booth, the {L("/event-signage-australia/", "event signage")} page links the backdrop, flags and table covers as well. {L("/delivery/", "Delivery")} is Australia-wide.</p>
-      </> },
-    ],
-    faqs: [
-      { q: "What is a retractable banner?", a: "A retractable banner is the same product as a pull up banner. The printed graphic rolls into the base for travel, and you pull it up on a pole when you set it up." },
-      { q: "Which width should I choose?", a: "850mm wide suits most foyers, counters and small stands. 1200mm wide gives more room for a wide logo or a longer message. Both sizes are 2000mm tall." },
-      { q: "Can I use a pull up banner outside?", a: "Pull up banners are made for indoor use. Outside, the graphic catches the wind and the stand can tip, so keep it under cover." },
-      { q: "How do I order and pay?", a: `Ask for a quote on the quote form. We'll email you a quote with freight included. There is no checkout on this site. After you approve the quote, you pay by invoice. ${MW.TURNAROUND}` },
-    ],
-  },
-  {
     slug: "corflute-signs-australia",
     title: "Custom Corflute Signs Australia | The Signage Shed",
     description: `Custom corflute signs printed on Australian-made 5mm board, from 600 × 450mm to 900 × 1200mm. Bundles from $${CF.FROM_PRICE}. We'll email you a quote with freight included.`,
@@ -339,7 +291,7 @@ export const SEO_PAGES: SeoPage[] = [
     sections: [
       { id: "backdrop", title: "Backdrops, pull ups and hanging banners", body: <>
         <p>Start with the thing people see first. A {L("/media-walls/", "media wall")} is the fabric backdrop: from {money(MW.FROM_PRICE)} for a {wallCheapest.label} single sided kit, with frame and carry bag. Print a repeating logo and it works as a {L("/media-walls-australia/", "step and repeat backdrop")}. The other widths, 3m and 4m, are on that page.</p>
-        <p>{L("/pull-up-banners/", "Pull up banners")} stand at the front of the booth, from {money(PB.FROM_PRICE)} for a {pullUpCheapest.size.label} {standName(pullUpCheapest.stand)} retractable banner with a carry bag. Read the width guide on our {L("/pull-up-banners-australia/", "pull up banners Australia")} page if you are choosing between 850mm and 1200mm.</p>
+        <p>{L("/pull-up-banners/", "Pull up banners")} stand at the front of the booth, from {money(PB.FROM_PRICE)} for a {pullUpCheapest.size.label} {standName(pullUpCheapest.stand)} retractable banner with a carry bag. Our {L("/guides/pull-up-banner-size/", "pull up banner size guide")} helps if you are choosing between 850mm and 1200mm.</p>
         <p>{L("/banners/", "Vinyl, mesh and fabric banners")} hang on a fence, a wall or the back of a stand, from {money(bannerPrice)} for a {cheapestBanner.label}. PVC vinyl gives the boldest colour. Mesh lets wind through, so it is the one for outdoor fencing: see our {L("/mesh-banners/", "printed mesh banners")}. Fabric folds without a hard crease between shows. All three are hemmed or welded, with eyelets, and printed single sided.</p>
       </> },
       { id: "table", title: "Flags and the table", body: <>

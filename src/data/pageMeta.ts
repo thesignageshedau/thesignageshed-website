@@ -3,6 +3,7 @@ import { FROM_PER_M2 } from "./customSize";
 import { FROM_PRICE as AFRAMES_FROM } from "./aFrames";
 import { CLOTHING_FROM_LINE, FROM_EACH_IN_TENS_TEXT } from "./clothing";
 import { CAR_MAGNETS_FROM } from "./newProducts";
+import { FROM_PRICE as PULL_UP_FROM } from "./pullUpBanners";
 
 export const PAGE_DESCRIPTIONS: Record<string, string> = {
   posters: "Full colour posters printed on 200gsm poster paper in A3, A2, A1 and A0, for shop windows, noticeboards, menus and events. Delivered Australia-wide.",
@@ -27,7 +28,7 @@ export const PAGE_DESCRIPTIONS: Record<string, string> = {
   "rectangle-flags": "Custom printed double sided rectangle flags in small, medium and large, with pole and ground spike or a cross base and water bag. Delivered Australia-wide.",
   "media-walls": "Custom printed fabric media walls from 2.4m to 4m wide, single or double sided, with optional LED lights. Frame and bag included. Delivered Australia-wide.",
   "table-covers": "Custom printed fitted and loose table throws for 6ft and 8ft tables, round throws and table runners. Machine-washable. Prices online, delivered Australia-wide.",
-  "pull-up-banners": "Custom printed luxury and double-sided pull up banners, 850mm or 1200mm wide, fitted and supplied with a carry bag. Prices online, delivered Australia-wide.",
+  "pull-up-banners": `Pull up banners from $${PULL_UP_FROM}: luxury or double sided, 850mm or 1200mm wide. See sizes, quantity prices and artwork setup. Proof before we print.`,
   "corflute-signs": `Custom printed corflute signs in 3 standard sizes, 5mm or 3mm, single or double sided, optional eyelets. Custom sizes from $${FROM_PER_M2["corflute-5mm-single"]} per m², delivered Australia-wide.`,
   "a-frames": `Custom printed A-frame signs from $${AFRAMES_FROM}, delivered Australia-wide. Aluminium, insert and folding corflute, printed both sides. Quick quotes by email.`,
   "gazebos": "Custom printed 3 × 3m and 6 × 3m pop up gazebos with your logo on the canopy and valances, plus optional back walls. Prices online, delivered Australia-wide.",
@@ -40,7 +41,7 @@ export const PAGE_DESCRIPTIONS: Record<string, string> = {
   "delivery": "How delivery works: Australia-wide, freight by size and weight, quoted to your postcode before you pay. No pick up or installation: we deliver to your door.",
   "artwork-help": "Plain-English artwork help for print: bleed, safe area, resolution (130 ppi minimum), CMYK vs RGB, fonts, PDF files, vector vs raster and per-product guides.",
   "guides": "Short buying guides from The Signage Shed: choosing a pull up banner size, corflute vs rigid signs, and setting up print-ready artwork.",
-  "guides/pull-up-banner-size": "850mm or 1200mm wide, single or double sided: how to choose the right pull up banner size for your space, with prices.",
+  "guides/pull-up-banner-size": "850mm or 1200mm wide? See pull up banner sizes, the artwork size with bleed and safe area, and prices for single and double sided stands.",
   "guides/corflute-vs-rigid-signs": "Corflute vs aluminium composite and insert A-frames: which rigid sign suits your job, with sizes and prices.",
   "guides/print-ready-artwork": "How to set up print-ready artwork: size, bleed, safe area, 130 to 150 ppi resolution, CMYK, fonts and file types.",
   "about": "The Signage Shed is an online print studio for custom signs, banners and event gear, delivered Australia-wide. Quote first, a digital proof before we print.",
