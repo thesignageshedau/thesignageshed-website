@@ -49,6 +49,46 @@ export const SIZES: BannerSize[] = [
   },
 ];
 
+/** Specs for each width. Artwork numbers are from our own artwork guide PDFs (public/downloads/pull-up-banners). Packed sizes and weights are from the same PDFs.
+ *  No total stand height and no base footprint: neither is stated by the supplier or our guides. */
+export const SPECS: Record<
+  850 | 1200,
+  {
+    poles: string;
+    artworkWithBleed: string;
+    safeArea: string;
+    packed: Record<Stand, string>;
+    bestFor: string;
+  }
+> = {
+  850: {
+    poles: "1 support pole",
+    artworkWithBleed: "890 × 2,040mm",
+    safeArea: "770 × 1,860mm",
+    packed: {
+      luxury: "About 930 × 190 × 100mm, 4.7kg",
+      double: "About 930 × 220 × 125mm, 6.4kg",
+    },
+    bestFor: "Foyers, counters, classroom doors and small booths",
+  },
+  1200: {
+    poles: "2 support poles",
+    artworkWithBleed: "1,240 × 2,040mm",
+    safeArea: "1,120 × 1,860mm",
+    packed: {
+      luxury: "About 1280 × 190 × 100mm, 6.5kg",
+      double: "About 1270 × 230 × 125mm, 9.8kg",
+    },
+    bestFor: "Wide logos, longer messages and bigger stands",
+  },
+};
+/** Same on every size: 20mm bleed each edge, 40mm safe area at the top and sides, bottom 100mm background only. */
+export const ARTWORK_RULES = {
+  bleed: "20mm on every edge",
+  safeMargin: "40mm in from the top and sides",
+  baseZone: "Bottom 100mm: background only",
+} as const;
+
 export const FROM_PRICE = Math.min(
   ...SIZES.flatMap((s) => [s.price.luxury, s.price.double]),
 );
