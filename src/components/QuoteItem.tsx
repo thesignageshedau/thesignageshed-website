@@ -103,6 +103,7 @@ export default function QuoteItem({
   onChange,
   onEstimate,
   orderNote = "",
+  hidePricedEstimate = false,
 }: {
   n: number;
   fromUrl?: boolean;
@@ -111,6 +112,8 @@ export default function QuoteItem({
   onEstimate?: (total: number | null, product: string) => void;
   /** Order-level total note, added to item 1's Price shown when it applies. */
   orderNote?: string;
+  /** True when this is the only item: its price is the estimated total, so the item box is left out when it has a price. */
+  hidePricedEstimate?: boolean;
 }) {
   const p = itemPrefix(n);
   const [product, setProductState] = useState(() => (fromUrl ? productFromUrl() : ""));
@@ -446,8 +449,8 @@ export default function QuoteItem({
                   className={input}
                 />
               </label>
-              <DesignsField prefix={p} />
-              {product && spec && size && (
+              <DesignsField prefix={p} quantity={qty} />
+              {product && spec && size && !(hidePricedEstimate && shown != null && each != null) && (
                 <div className="rounded-lg border-2 border-charcoal/10 bg-cream px-4 py-3 sm:col-span-2" aria-live="polite" data-item-estimate>
                   {shown != null && each != null ? (
                     <>
