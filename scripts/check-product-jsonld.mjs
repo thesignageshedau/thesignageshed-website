@@ -18,7 +18,7 @@ const ROUTES = [
   "market-umbrellas", "banners", "stretch-fabric-displays", "table-top-banners", "acm-signs", "rectangle-flags", "lightbox-displays", "big-head-cutouts", "seg-fabric-frames", "crowd-barriers", "selfie-frames", "car-magnets", "business-cards", "printed-vinyl", "posters", "foam-pvc-signs", "window-clings", "x-banner-stands", "fabric-display-cubes", "printed-chairs", "arch-banners", "clothing", "packs", "quote", "check-artwork", "for-sign-shops", "delivery", "faq", "artwork-help", "about",
   "guides", "guides/pull-up-banner-size", "guides/corflute-vs-rigid-signs", "guides/print-ready-artwork",
   "cafe-a-frame-signs", "corflute-event-signs", "shop-window-wall-signs",
-  "corflute-signs-australia", "media-walls-australia", "event-signage-australia", "school-and-sports-club-signs", "mesh-banners", "shops-and-cafes", "tradies", "markets-and-stalls", "clubs-and-teams",
+  "media-walls-australia", "event-signage-australia", "school-and-sports-club-signs", "mesh-banners", "shops-and-cafes", "tradies", "markets-and-stalls", "clubs-and-teams",
   "refund-policy", "privacy-policy", "terms", "quote-thanks",
 ];
 const errors = [];

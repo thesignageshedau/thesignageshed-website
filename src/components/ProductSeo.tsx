@@ -14,7 +14,6 @@ const SITE = "https://thesignageshed.au";
 
 /** Visible "From $X per m²" headlines, used in Product offers so markup matches the page. */
 const PER_M2_FROM: Partial<Record<Slug, number>> = {
-  "corflute-signs": FROM_PER_M2["corflute-5mm-single"],
   "acm-signs": FROM_PER_M2["acm-single"],
   "printed-vinyl": FROM_PER_M2.sav,
 };
@@ -139,7 +138,6 @@ const RELATED: Record<Slug, { href: string; text: string }[]> = {
     { href: "/flags/", text: "Teardrop and feather flags" },
   ],
   "corflute-signs": [
-    { href: "/corflute-signs-australia/", text: "Custom corflute signs" },
     { href: "/corflute-event-signs/", text: "Corflute event signs" },
     { href: "/a-frames/", text: "A-frame signs" },
     { href: "/flags/", text: "Teardrop and feather flags" },

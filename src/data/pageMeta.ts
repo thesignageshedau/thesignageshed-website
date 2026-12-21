@@ -4,6 +4,7 @@ import { FROM_PRICE as AFRAMES_FROM } from "./aFrames";
 import { CLOTHING_FROM_LINE, FROM_EACH_IN_TENS_TEXT } from "./clothing";
 import { CAR_MAGNETS_FROM } from "./newProducts";
 import { FROM_PRICE as PULL_UP_FROM } from "./pullUpBanners";
+import * as CF from "./corfluteSigns";
 
 export const PAGE_DESCRIPTIONS: Record<string, string> = {
   posters: "Full colour posters printed on 200gsm poster paper in A3, A2, A1 and A0, for shop windows, noticeboards, menus and events. Delivered Australia-wide.",
@@ -29,7 +30,7 @@ export const PAGE_DESCRIPTIONS: Record<string, string> = {
   "media-walls": "Custom printed fabric media walls from 2.4m to 4m wide, single or double sided, with optional LED lights. Frame and bag included. Delivered Australia-wide.",
   "table-covers": "Custom printed fitted and loose table throws for 6ft and 8ft tables, round throws and table runners. Machine-washable. Prices online, delivered Australia-wide.",
   "pull-up-banners": `Pull up banners from $${PULL_UP_FROM}: luxury or double sided, 850mm or 1200mm wide. See sizes, quantity prices and artwork setup. Proof before we print.`,
-  "corflute-signs": `Custom printed corflute signs in 3 standard sizes, 5mm or 3mm, single or double sided, optional eyelets. Custom sizes from $${FROM_PER_M2["corflute-5mm-single"]} per m², delivered Australia-wide.`,
+  "corflute-signs": `Custom printed corflute signs (flute board) in 600 × 450, 600 × 900 and 900 × 1200mm, 5mm or 3mm. From $${CF.FROM_PRICE} for up to 5 signs. Delivered Australia-wide.`,
   "a-frames": `Custom printed A-frame signs from $${AFRAMES_FROM}, delivered Australia-wide. Aluminium, insert and folding corflute, printed both sides. Quick quotes by email.`,
   "gazebos": "Custom printed 3 × 3m and 6 × 3m pop up gazebos with your logo on the canopy and valances, plus optional back walls. Prices online, delivered Australia-wide.",
   "flags": "Custom printed feather and teardrop flags in three heights with pole set and 10kg heavy duty base. Single or double sided. Prices online, delivered Australia-wide.",

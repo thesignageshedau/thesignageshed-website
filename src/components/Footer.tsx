@@ -59,7 +59,7 @@ export default function Footer() {
             <a href="/corflute-event-signs/" className="underline underline-offset-4 hover:text-white">corflute event signs</a>,{" "}
             <a href="/shop-window-wall-signs/" className="underline underline-offset-4 hover:text-white">shop window and wall signs</a>,{" "}
             <a href="/pull-up-banners/" className="underline underline-offset-4 hover:text-white">pull up and retractable banners</a>,{" "}
-            <a href="/corflute-signs-australia/" className="underline underline-offset-4 hover:text-white">custom corflute signs</a>,{" "}
+            <a href="/corflute-signs/" className="underline underline-offset-4 hover:text-white">corflute signs</a>,{" "}
             <a href="/media-walls-australia/" className="underline underline-offset-4 hover:text-white">media walls and step and repeat backdrops</a>,{" "}
             <a href="/event-signage-australia/" className="underline underline-offset-4 hover:text-white">event signage</a>,{" "}
             <a href="/mesh-banners/" className="underline underline-offset-4 hover:text-white">printed mesh banners</a>,{" "}
