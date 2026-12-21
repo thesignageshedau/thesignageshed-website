@@ -174,52 +174,6 @@ export const SEO_PAGES: SeoPage[] = [
     ],
   },
   {
-    slug: "corflute-signs-australia",
-    title: "Custom Corflute Signs Australia | The Signage Shed",
-    description: `Custom corflute signs printed on Australian-made 5mm board, from 600 × 450mm to 900 × 1200mm. Bundles from $${CF.FROM_PRICE}. We'll email you a quote with freight included.`,
-    eyebrow: "Corflute signs printed to order",
-    h1: "Custom printed corflute signs for Australia",
-    intro: "Corflute is a light, waterproof corrugated plastic board. We print custom corflute signs for events, clubs, shops and short runs anywhere in Australia, then deliver them ready for you to put up.",
-    from: CF.FROM_PRICE,
-    fromNote: "for a bundle of 1 to 5 signs",
-    image: MOCKUPS.v4Corflute,
-    gallery: [MOCKUPS.v4CorfluteWall, MOCKUPS.v4CorfluteEdge, MOCKUPS.v4CorfluteScale],
-    quote: { product: "corflute-signs", size: "600x900", label: "corflute signs" },
-    terms: ORDER_TERMS,
-    related: [
-      { href: "/corflute-signs/", text: "Corflute sign prices and calculator" },
-      { href: "/corflute-event-signs/", text: "Corflute event signs" },
-      { href: "/guides/corflute-vs-rigid-signs/", text: "Corflute vs rigid signs" },
-      { href: "/quote/", text: "Request a quote" },
-    ],
-    sections: [
-      { id: "sizes", title: "Sizes, sides and bundle prices", body: <>
-        <p>{CF.MATERIAL} Each size can be portrait or landscape. Single sided suits a wall, a window or a fence. Double sided suits a sign people walk past from both ways, such as a stake sign or a board in a doorway.</p>
-        <p>A bundle of 1 to 5 signs is one flat price for the whole bundle, not a price per sign. The same idea applies to 6 to 10 signs. From 11 signs you pay per sign, and that price drops again at 20, 50 and at 100 or more. These are the 5mm bundle prices for 1 to 5 signs:</p>
-        <ul>
-          {CF.SIZES.map((s) => (
-            <li key={s.id}><strong>{s.label}:</strong> {money(s.price["5mm"].single.upTo5)} single sided, or {money(s.price["5mm"].double.upTo5)} double sided.</li>
-          ))}
-        </ul>
-        <p>The full table, including larger quantities, is on our {L("/corflute-signs/", "corflute signs page")}, which has a calculator. For directions, parking and sponsor boards, see {L("/corflute-event-signs/", "corflute event signs")}.</p>
-      </> },
-      { id: "fixing", title: "Eyelets, artwork and what is not included", body: <>
-        <p>Prices are for the printed board only. Stakes, frames and cable ties are not included. Eyelets are clear reinforced holes for cable ties, rope or hooks, at {money(CF.EYELET_EACH)} per eyelet per sign. Four corners are {money(CF.EYELET_EACH * 4)} a sign, and two eyelets are {money(CF.EYELET_EACH * 2)}. An extra design in the same order is {money(CF.EXTRA_DESIGN)}, so each direction or sponsor can have its own wording.</p>
-        <p>People read a corflute sign while they are moving, so use a short line, a big arrow and strong contrast. Keep text away from the edges and away from the eyelets. Send artwork at the finished size, or send the logo and the words and we will set it up. We email a digital proof and we do not print until you approve it. Guides for each size are on the {L("/artwork-help/", "artwork help")} page, and our {L("/guides/corflute-vs-rigid-signs/", "corflute vs rigid signs guide")} compares this board with aluminium composite when you need something stiffer.</p>
-      </> },
-      { id: "order", title: "Ordering printed corflute in Australia", body: <>
-        <p>The prices above include the print. They do not include freight. Tell us the size, single or double sided, and how many signs on the {L("/quote/", "quote form")}. We'll email you a quote with freight included. You can add banners or flags to the same order.</p>
-        <p>There is no checkout here. You request a quote, you approve that quote, and you pay by invoice. {MW.TURNAROUND} We do not install signs and we do not visit your site. The boards arrive ready for you to put up. See {L("/delivery/", "how delivery works")}.</p>
-      </> },
-    ],
-    faqs: [
-      { q: "What are corflute signs printed on?", a: "Corflute is fluted plastic sheet, light and waterproof, printed in full colour. Our signs are premium Australian-made 5mm board." },
-      { q: "Which size should I pick?", a: "600 × 450mm suits a small notice. 600 × 900mm is the usual portrait sign. 900 × 1200mm reads from further away. Each size can be portrait or landscape, single sided or double sided." },
-      { q: "Do you supply stakes?", a: `No. The price is for the printed sign. Add eyelets if you will fix it with cable ties or rope. Eyelets are ${money(CF.EYELET_EACH)} each. Stakes and frames are not included.` },
-      { q: "How does the bundle price work?", a: `One to five signs is a flat bundle price, and six to ten is another flat price. From 11 signs you pay per sign, and that price drops as the quantity rises. Freight is not in those prices. We'll email you a quote with freight included.` },
-    ],
-  },
-  {
     slug: "media-walls-australia",
     title: "Step and Repeat Media Walls Australia | The Signage Shed",
     description: `Printed fabric media walls and step and repeat backdrops, 2.4m to 4m wide, with frame and carry bag. From $${MW.FROM_PRICE}. We'll email you a quote with freight included.`,
@@ -299,7 +253,7 @@ export const SEO_PAGES: SeoPage[] = [
         <p>Dress the trestle with a fitted throw, a loose throw or a runner. {L("/table-covers/", "Table covers")} start from {money(TC.FROM_PRICE)}. A 6ft fitted throw is {money(sixFt.fitted.four)} for four sides and {money(sixFt.fitted.three)} for three sides with an open back. Listed front runners start at {money(runnerFrom)}. The page also has an 8ft throw and a round throw. The fabric is polyester and machine washable, so it can do the next show.</p>
       </> },
       { id: "corflute", title: "Corflute, packs and how an event order works", body: <>
-        <p>{L("/corflute-signs/", "Corflute signs")}, bundles from {money(CF.FROM_PRICE)} for 1 to 5 signs, cover directions, parking, entry and sponsor boards. They are light enough to cable-tie to temporary fencing. Sizes run from 600 × 450mm to 900 × 1200mm, single or double sided, with optional eyelets. The {L("/corflute-signs-australia/", "custom corflute signs")} page explains the bundle pricing, and {L("/corflute-event-signs/", "corflute event signs")} is the short version for event jobs.</p>
+        <p>{L("/corflute-signs/", "Corflute signs")}, bundles from {money(CF.FROM_PRICE)} for 1 to 5 signs, cover directions, parking, entry and sponsor boards. They are light enough to cable-tie to temporary fencing. Sizes run from 600 × 450mm to 900 × 1200mm, single or double sided, with optional eyelets. Our {L("/corflute-signs/", "corflute signs")} page explains the bundle pricing, and {L("/corflute-event-signs/", "corflute event signs")} is the short version for event jobs.</p>
         <p>You can mix any of these on one {L("/quote/", "quote")}. We'll email you a quote with freight included. There is no checkout: you approve the quote, then you pay by invoice. We send a digital proof before we print. {MW.TURNAROUND} We deliver the gear. We do not install it and we do not visit the venue.</p>
         <p>Ready-made mixes, including an expo stand pack, are on the {L("/packs/", "signage packs")} page. {L("/delivery/", "Delivery")} is to your address, anywhere in Australia.</p>
       </> },
@@ -343,7 +297,7 @@ export const SEO_PAGES: SeoPage[] = [
         <p>{L("/rectangle-flags/", "Rectangle flags")} are the straight panel when you want more room for names. They start from {money(fromPrice(RECTANGLE_FLAGS))} with a pole and ground spike. A cross base and water bag is the option for paving and indoors, and that price is on the rectangle flags page. For a low sponsor board along a sideline or a pool deck, one {L("/seg-fabric-frames/", "SEG fabric frame")} section is {money(segOne.price[0]!)}. A printed cover for a standard steel crowd barrier is {money(barrierCover.price[0]!)}, and the barrier itself is not included. See {L("/crowd-barriers/", "crowd barrier frames and covers")}.</p>
       </> },
       { id: "corflute", title: "Corflute, the school pack and how to order", body: <>
-        <p>{L("/corflute-signs/", "Corflute sign")} bundles start from {money(CF.FROM_PRICE)} for 1 to 5 signs, in 600 × 450mm, 600 × 900mm and 900 × 1200mm, on Australian-made 5mm board. Use them for directions, the canteen, parking and team lists. Eyelets are {money(CF.EYELET_EACH)} each if you want to cable-tie the board to a gate. Our {L("/corflute-signs-australia/", "custom corflute signs")} page sets out the bundle prices.</p>
+        <p>{L("/corflute-signs/", "Corflute sign")} bundles start from {money(CF.FROM_PRICE)} for 1 to 5 signs, in 600 × 450mm, 600 × 900mm and 900 × 1200mm, on Australian-made 5mm board. Use them for directions, the canteen, parking and team lists. Eyelets are {money(CF.EYELET_EACH)} each if you want to cable-tie the board to a gate. Our {L("/corflute-signs/", "corflute signs")} page sets out the bundle prices.</p>
         <p>If you want a set in one price, the school pack on our {L("/packs/", "signage packs")} page is {money(schoolPack.price[0]!)}. It includes {schoolPack.includes}. Sports clubs can start from the sponsor banner packs above. Tell us a different mix in the notes and we will quote it.</p>
         <p>Use the {L("/quote/", "quote form")}. We'll email you a quote with freight included. There is no checkout: approve the quote, then pay by invoice. We email a proof before we print. {MW.TURNAROUND} We do not come to the school or the ground, and we do not install. The gear arrives ready for your volunteers to put up. {L("/delivery/", "Delivery")} is Australia-wide. A carnival that also needs a backdrop is covered on the {L("/event-signage-australia/", "event signage")} page.</p>
       </> },

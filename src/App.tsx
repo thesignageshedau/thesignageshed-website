@@ -41,6 +41,7 @@ import QuotePage from "./components/QuotePage";
 import NotFound from "./components/NotFound";
 import { PAGE_DESCRIPTIONS } from "./data/pageMeta";
 import { FROM_PRICE as PB_FROM_PRICE } from "./data/pullUpBanners";
+import { FROM_PRICE as CF_FROM_PRICE } from "./data/corfluteSigns";
 import { FROM_PRICE as AFRAMES_FROM } from "./data/aFrames";
 import { OG_IMAGES } from "./data/ogImages";
 import QuoteThanks from "./components/QuoteThanks";
@@ -105,7 +106,6 @@ type Route =
   | "cafe-a-frame-signs"
   | "corflute-event-signs"
   | "shop-window-wall-signs"
-  | "corflute-signs-australia"
   | "media-walls-australia"
   | "event-signage-australia"
   | "school-and-sports-club-signs"
@@ -166,7 +166,7 @@ function isUnknownRoute(): boolean {
 /** Old home page anchors for the sign shop content now live on #/for-sign-shops. */
 export const SIGN_SHOP_SECTIONS = ["products", "free", "etsy", "why"];
 /** Renamed pages: old path -> new path (kept so old links still land on the right page). */
-const RENAMED: Record<string, string> = { "expandable-seg-a-frames": "seg-fabric-frames", "barrier-covers": "crowd-barriers", "pull-up-banners-australia": "pull-up-banners" };
+const RENAMED: Record<string, string> = { "expandable-seg-a-frames": "seg-fabric-frames", "barrier-covers": "crowd-barriers", "pull-up-banners-australia": "pull-up-banners", "corflute-signs-australia": "corflute-signs" };
 function routeFromHash(): Route | null {
   const old = window.location.pathname.match(/^\/([a-z-]+)\/?$/)?.[1];
   if (old && RENAMED[old]) history.replaceState(null, "", `/${RENAMED[old]}/${window.location.search}${window.location.hash}`);
@@ -177,7 +177,7 @@ const PAGE_TITLES: Partial<Record<Route, string>> = {
   "media-walls": "Media Walls Australia: Printed Backdrops | The Signage Shed",
   "table-covers": "Printed Table Covers & Throws Australia | The Signage Shed",
   "pull-up-banners": "Pull Up Banners Australia: From $" + PB_FROM_PRICE + " | The Signage Shed",
-  "corflute-signs": "Corflute Signs Australia: Custom Printed | The Signage Shed",
+  "corflute-signs": "Custom Corflute Signs Australia: From $" + CF_FROM_PRICE + " for 5 | The Signage Shed",
   "a-frames": `A-Frame Signs Australia: From $${AFRAMES_FROM} | The Signage Shed`,
   gazebos: GAZEBOS.pageTitle,
   flags: FLAGS.pageTitle,
