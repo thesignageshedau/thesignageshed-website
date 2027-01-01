@@ -12,7 +12,7 @@ import {
 
 export const label = "block text-sm font-bold";
 export const input =
-  "mt-1 block w-full rounded-md border-2 border-charcoal/25 bg-white px-3 py-2.5 text-base text-charcoal focus:border-rust-dark focus:outline-none disabled:bg-cream-light disabled:text-charcoal/60";
+  "mt-1 block w-full rounded-xl border-2 border-charcoal/20 bg-white px-3.5 py-2.5 text-base text-charcoal transition-all focus:border-rust-dark focus:ring-2 focus:ring-rust/25 focus:outline-none disabled:bg-cream-light disabled:text-charcoal/60";
 
 export type FieldError = { id: string; message: string };
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;

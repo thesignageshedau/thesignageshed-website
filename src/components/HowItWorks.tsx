@@ -1,49 +1,79 @@
-import { asset } from "../lib/asset";
+const STEPS = [
+  {
+    num: "01",
+    title: "Request a quote",
+    body: "Choose your products, sizes and postcode. We'll email you a quote with freight included, usually within one business day.",
+  },
+  {
+    num: "02",
+    title: "Approve your quote & proof",
+    body: "Attach print-ready artwork or send your logo and wording and we'll set it up. Nothing prints until you approve the digital proof.",
+  },
+  {
+    num: "03",
+    title: "Pay by invoice & delivered",
+    body: "Once you approve your quote, pay by invoice. We print your order and deliver it straight to you anywhere in Australia.",
+  },
+];
 
-const STEPS = ["Get a quote", "Send artwork or we set it up", "We print", "Delivered to you"];
-
-// Home page "How it works" strip: the illustrated steps (desktop and mobile versions), with the
-// steps as real text for screen readers and search.
 export default function HowItWorks() {
   return (
-    <section aria-labelledby="how-heading" className="bg-cream">
-      <h2 id="how-heading" className="sr-only">How it works</h2>
-      <ol className="sr-only">
-        {STEPS.map((s) => (
-          <li key={s}>{s}</li>
-        ))}
-      </ol>
-      <picture>
-        <source
-          media="(max-width: 639px)"
-          type="image/webp"
-          srcSet={`${asset("images/how-it-works-mobile-400.webp")} 400w, ${asset("images/how-it-works-mobile-800.webp")} 800w`}
-          sizes="100vw"
-          width={800}
-          height={1400}
-        />
-        <source
-          type="image/webp"
-          srcSet={`${asset("images/how-it-works-desktop-800.webp")} 800w, ${asset("images/how-it-works-desktop-1600.webp")} 1600w`}
-          sizes="(min-width: 1600px) 1600px, 100vw"
-          width={1600}
-          height={400}
-        />
-        <img
-          src={asset("images/how-it-works-desktop-1600.jpg")}
-          width={1600}
-          height={400}
-          loading="lazy"
-          decoding="async"
-          alt="How it works in four steps: 1, get a quote. 2, send artwork or we set it up. 3, we print. 4, delivered to you."
-          className="mx-auto block h-auto w-full max-w-[1600px]"
-        />
-      </picture>
-      <p className="mx-auto max-w-site px-4 pb-8 pt-2 text-center sm:px-6">
-        Ready to start? <a href="/quote/" className="font-semibold underline underline-offset-4 hover:text-rust">Get a quote</a>, see{" "}
-        <a href="/delivery/" className="font-semibold underline underline-offset-4 hover:text-rust">how delivery works</a> or browse our{" "}
-        <a href="/guides/" className="font-semibold underline underline-offset-4 hover:text-rust">signage guides</a>.
-      </p>
+    <section
+      aria-labelledby="how-heading"
+      data-band="dark"
+      className="bg-black py-24 text-[#f5f5f7] sm:py-32"
+    >
+      <div className="mx-auto max-w-site px-4 sm:px-6">
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2997ff]">
+            How it works
+          </p>
+          <h2
+            id="how-heading"
+            className="mt-3 text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-[#f5f5f7] sm:text-6xl"
+          >
+            Three simple steps.
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-[#a1a1a6]">
+            No on-site checkout surprises. Straightforward quoting, proofs before print, and Australia-wide delivery.
+          </p>
+        </div>
+
+        <ol className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {STEPS.map((s) => (
+            <li
+              key={s.num}
+              className="rounded-[24px] border border-white/10 bg-white/[0.04] p-7 backdrop-blur-md transition-colors hover:border-white/20 sm:p-8"
+            >
+              <span className="text-sm font-semibold tracking-[0.08em] text-[#2997ff]">
+                {s.num}
+              </span>
+              <h3 className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-[#f5f5f7]">
+                {s.title}
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-[#a1a1a6]">
+                {s.body}
+              </p>
+            </li>
+          ))}
+        </ol>
+
+        <p className="mt-10 text-center text-sm text-[#a1a1a6]">
+          Ready to start?{" "}
+          <a href="/quote/" className="font-medium text-[#2997ff] underline-offset-4 hover:underline">
+            Get a quote
+          </a>
+          , see{" "}
+          <a href="/delivery/" className="font-medium text-[#2997ff] underline-offset-4 hover:underline">
+            how delivery works
+          </a>{" "}
+          or browse our{" "}
+          <a href="/guides/" className="font-medium text-[#2997ff] underline-offset-4 hover:underline">
+            signage guides
+          </a>
+          .
+        </p>
+      </div>
     </section>
   );
 }

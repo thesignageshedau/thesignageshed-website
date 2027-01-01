@@ -1,5 +1,3 @@
-import RecentWork from "./components/RecentWork";
-import Reviews from "./components/Reviews";
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 // The artwork checker (and pdf.js) only loads when someone opens it.
 const ArtworkCheckPage = lazy(() => import("./components/ArtworkCheckPage"));
@@ -10,22 +8,16 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import LegalPage from "./components/LegalPage";
 import MediaWallsPage from "./components/MediaWallsPage";
-import MediaWallsTeaser from "./components/MediaWallsTeaser";
 import PullUpBannersPage from "./components/PullUpBannersPage";
-import PullUpBannersTeaser from "./components/PullUpBannersTeaser";
 import CorfluteSignsPage from "./components/CorfluteSignsPage";
-import CorfluteSignsTeaser from "./components/CorfluteSignsTeaser";
 import AFramesPage from "./components/AFramesPage";
-import AFramesTeaser from "./components/AFramesTeaser";
 import GearPage from "./components/GearPage";
-import EventGearTeaser from "./components/EventGearTeaser";
 import { ACM_SIGNS, BANNERS, FLAGS, GAZEBOS, RECTANGLE_FLAGS, STRETCH_FABRIC, TABLE_TOP_BANNERS, UMBRELLAS } from "./data/eventGear";
 import { PACKS } from "./data/packs";
 import { LIGHTBOX, BIG_HEADS, SEG_AFRAMES, BARRIERS, SELFIE_FRAMES, CAR_MAGNETS, BUSINESS_CARDS, PRINTED_VINYL, POSTERS, FOAM_PVC, WINDOW_CLINGS, X_BANNERS, FABRIC_CUBES, PRINTED_CHAIRS, ARCH_BANNERS } from "./data/newProducts";
 import ProductGrid from "./components/ProductGrid";
 import HowItWorks from "./components/HowItWorks";
 import QuoteBar from "./components/QuoteBar";
-import TrustStrip from "./components/TrustStrip";
 import FaqSchema from "./components/FaqSchema";
 import { QUOTE_PRODUCTS } from "./data/quoteProducts";
 import AboutPage from "./components/AboutPage";
@@ -51,10 +43,13 @@ import IndustryPage from "./components/IndustryPage";
 import IndustryTiles from "./components/IndustryTiles";
 import { INDUSTRY_HUBS } from "./data/industries";
 import { PAGE as CLOTHING } from "./data/clothing";
-import TableCoversTeaser from "./components/TableCoversTeaser";
 import { legalDocs } from "./data/legal";
 import { LEGAL_PAGES, SITE_COPY, type LegalSlug } from "./data/products";
+import ProductStories from "./components/ProductStories";
+import MockupShowcase from "./components/MockupShowcase";
+import FloatingQuoteCta from "./components/FloatingQuoteCta";
 import { useReveal } from "./lib/reveal";
+import { useSmoothScroll } from "./lib/smoothScroll";
 import { trackPageView } from "./lib/gads";
 
 // GitHub Pages only serves files, so pages other than home use hash routes: /#/refund-policy,
@@ -299,6 +294,7 @@ export default function App() {
   const barProduct = QUOTE_PRODUCTS.find((p) => p.slug === route);
 
   useReveal(route ?? (missing ? "missing" : "home"));
+  useSmoothScroll();
 
   return (
     <>
@@ -403,23 +399,14 @@ export default function App() {
         ) : (
           <>
             <Hero />
-            <TrustStrip tone="dark" />
             <IndustryTiles />
-            <div id="signage" className="scroll-mt-20" />
+            <ProductStories />
+            <div id="signage" className="scroll-mt-16" />
             <ProductGrid />
-            <div className="hidden md:block">
-              <MediaWallsTeaser />
-              <TableCoversTeaser />
-              <PullUpBannersTeaser />
-              <CorfluteSignsTeaser />
-              <AFramesTeaser />
-              <EventGearTeaser />
-            </div>
-            <RecentWork />
             <HowItWorks />
-            <Reviews />
-            <Faq />
+            <MockupShowcase />
             <Contact />
+            <Faq />
           </>
         )}
       </main>
@@ -427,6 +414,9 @@ export default function App() {
       <Footer />
       {barProduct && <div aria-hidden className="h-20 md:hidden" />}
       {barProduct && <QuoteBar slug={barProduct.slug} label={barProduct.label} />}
+      {route !== "quote" && route !== "quote-thanks" && (
+        <FloatingQuoteCta slug={barProduct?.slug} hideOnMobile={Boolean(barProduct)} />
+      )}
     </>
   );
 }
