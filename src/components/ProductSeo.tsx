@@ -43,7 +43,7 @@ function productImage(slug: Slug): string {
   return `${SITE}/og-image.jpg`;
 }
 
-/** Per-m² starting rate. Price lives only in priceSpecification so Google keeps the unit (1 m²). */
+/** Per-m² starting rate. Search Console needs a direct offers.price; priceSpecification keeps the unit (1 m²). */
 function perM2Offer(pricePerM2: number, url: string) {
   const qty = {
     "@type": "QuantitativeValue",
@@ -53,6 +53,7 @@ function perM2Offer(pricePerM2: number, url: string) {
   };
   return {
     "@type": "Offer",
+    price: pricePerM2,
     priceCurrency: "AUD",
     priceSpecification: {
       "@type": "UnitPriceSpecification",

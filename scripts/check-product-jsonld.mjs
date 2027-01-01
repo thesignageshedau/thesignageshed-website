@@ -3,7 +3,7 @@
 // BreadcrumbList / Organization shapes match what Google expects.
 // Product blocks are also checked against Google's Product snippet and Merchant
 // listing required fields: name, image (crawlable local file), Offer or
-// AggregateOffer with a numeric AUD price (or unit price in priceSpecification),
+// AggregateOffer with a direct numeric AUD price or lowPrice,
 // and no invented reviews or shipping claims.
 // Also checks that marked-up prices and meta/OG/Twitter "From" figures match the
 // visible "From" prices on the page.
@@ -68,13 +68,11 @@ async function fileExists(absUrl) {
 
 function offerPrice(offers) {
   if (!offers) return null;
-  if (offers.price != null) return { amount: Number(offers.price), perM2: false, source: "price" };
   const spec = offers.priceSpecification;
-  if (spec?.price != null) {
-    const unit = spec.referenceQuantity?.unitCode || spec.referenceQuantity?.unitText;
-    const perM2 = unit === "MTK" || String(unit).toLowerCase() === "sqm";
-    return { amount: Number(spec.price), perM2, source: "priceSpecification" };
-  }
+  const unit = spec?.referenceQuantity?.unitCode || spec?.referenceQuantity?.unitText;
+  const perM2 = unit === "MTK" || String(unit).toLowerCase() === "sqm";
+  // A price only inside priceSpecification is reported by Search Console as missing.
+  if (offers.price != null) return { amount: Number(offers.price), perM2, source: "price" };
   if (offers.lowPrice != null) return { amount: Number(offers.lowPrice), perM2: false, source: "lowPrice" };
   return null;
 }
@@ -213,7 +211,7 @@ for (const route of ROUTES) {
     if (offers.shippingDetails || offers.hasMerchantReturnPolicy || p.hasMerchantReturnPolicy) {
       fail(route, "must not invent shipping or return policy markup");
     }
-    const currency = offers.priceCurrency || offers.priceSpecification?.priceCurrency;
+    const currency = offers.priceCurrency;
     if (currency !== "AUD") fail(route, `priceCurrency should be AUD, got ${currency}`);
     const typ = offers["@type"];
     if (typ !== "Offer" && typ !== "AggregateOffer") fail(route, `unexpected offers type ${typ}`);
@@ -227,6 +225,9 @@ for (const route of ROUTES) {
     if (!marked || !Number.isFinite(marked.amount) || marked.amount <= 0) {
       fail(route, "offer is missing a numeric price greater than zero");
       continue;
+    }
+    if (offers.priceSpecification?.price != null && Number(offers.priceSpecification.price) !== marked.amount) {
+      fail(route, "offer price does not match priceSpecification price");
     }
     const match = froms.find((f) => f.amount === marked.amount && f.perM2 === marked.perM2);
     if (froms.length && !match) {
