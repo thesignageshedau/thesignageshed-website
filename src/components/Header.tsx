@@ -3,8 +3,20 @@ import { asset } from "../lib/asset";
 import { quoteHref, QUOTE_PRODUCTS } from "../data/quoteProducts";
 import { INDUSTRIES, SHOP_BY_LABEL } from "../data/industries";
 import { MUCH_MORE_NAV } from "./MuchMore";
+import { useTheme } from "../lib/theme";
+import {
+  A_FRAMES_HREF,
+  CLOTHING_HREF,
+  CORFLUTE_SIGNS_HREF,
+  FLAGS_HREF,
+  GAZEBOS_HREF,
+  MARKET_UMBRELLAS_HREF,
+  BANNERS_HREF,
+  MEDIA_WALLS_HREF,
+  PULL_UP_BANNERS_HREF,
+  TABLE_COVERS_HREF,
+} from "../lib/routes";
 
-/** Product slug of the page we're on (#/pull-up-banners), so the quote button pre-selects it. */
 function useProductSlug() {
   const read = () => {
     const m = window.location.pathname.match(/^\/([a-z-]+)/);
@@ -19,18 +31,6 @@ function useProductSlug() {
   }, []);
   return slug;
 }
-import {
-  A_FRAMES_HREF,
-  CLOTHING_HREF,
-  CORFLUTE_SIGNS_HREF,
-  FLAGS_HREF,
-  GAZEBOS_HREF,
-  MARKET_UMBRELLAS_HREF,
-  BANNERS_HREF,
-  MEDIA_WALLS_HREF,
-  PULL_UP_BANNERS_HREF,
-  TABLE_COVERS_HREF,
-} from "../lib/routes";
 
 function usePathname() {
   const read = () => window.location.pathname.replace(/\/$/, "") || "/";
@@ -43,8 +43,6 @@ function usePathname() {
   return path;
 }
 
-// Printed products sit in a Products dropdown so the bar fits from 320px up; Clothing is its own
-// top-level tab, on both desktop and the same compact bar used on a phone.
 const products: { href: string; label: string }[] = [
   { href: MEDIA_WALLS_HREF, label: "Media walls" },
   { href: TABLE_COVERS_HREF, label: "Table covers" },
@@ -88,10 +86,8 @@ const links: { href: string; label: string; show: string }[] = [
   { href: "/#faq", label: "FAQ", show: "hidden lg:block" },
   { href: "/#contact", label: "Contact", show: "hidden md:block" },
 ];
-const linkClass =
-  "inline-flex min-h-11 items-center whitespace-nowrap rounded px-1.5 py-2 text-sm hover:text-white hover:underline decoration-rust decoration-2 underline-offset-4 md:px-3 md:text-base";
 
-function ProductsMenu() {
+function ProductsMenu({ isDark }: { isDark: boolean }) {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLLIElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -99,8 +95,7 @@ function ProductsMenu() {
   useEffect(() => {
     if (!open) return;
     const onDown = (e: MouseEvent | TouchEvent) => {
-      if (wrap.current && !wrap.current.contains(e.target as Node))
-        setOpen(false);
+      if (wrap.current && !wrap.current.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -121,6 +116,13 @@ function ProductsMenu() {
     };
   }, [open]);
 
+  const menuBg = isDark
+    ? "border-white/15 bg-[#161617]/95 text-[#f5f5f7]"
+    : "border-black/10 bg-white/95 text-[#1d1d1f]";
+  const itemHover = isDark ? "hover:bg-white/10" : "hover:bg-black/[0.05]";
+  const divider = isDark ? "border-white/10" : "border-black/10";
+  const labelColor = isDark ? "text-[#2997ff]" : "text-[#0066cc]";
+
   return (
     <li ref={wrap} className="relative">
       <button
@@ -129,84 +131,55 @@ function ProductsMenu() {
         aria-expanded={open}
         aria-controls="products-menu"
         onClick={() => setOpen((o) => !o)}
-        className={`${linkClass} flex items-center gap-1 font-semibold`}
+        className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-medium tracking-[-0.01em] transition-colors hover:text-[#2997ff] sm:px-3 sm:text-sm"
       >
         Products
-        <svg
-          aria-hidden
-          viewBox="0 0 12 12"
-          className={`h-3 w-3 transition-transform ${open ? "rotate-180" : ""}`}
-        >
-          <path
-            d="M2 4l4 4 4-4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
+        <svg aria-hidden viewBox="0 0 12 12" className={`h-3 w-3 transition-transform duration-200 ${open ? "rotate-180" : ""}`}>
+          <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
       <ul
         id="products-menu"
         hidden={!open}
-        className="fixed left-4 right-4 top-[4.5rem] z-50 max-h-[calc(100dvh-6rem)] w-auto overflow-y-auto overscroll-contain rounded-lg border-2 border-rust bg-charcoal py-1 shadow-xl md:absolute md:left-auto md:right-0 md:top-full md:mt-2 md:w-64"
+        className={`fixed left-4 right-4 top-[4.25rem] z-50 max-h-[calc(100dvh-5.5rem)] w-auto overflow-y-auto overscroll-contain rounded-2xl border py-2 shadow-2xl backdrop-blur-2xl md:absolute md:left-auto md:right-0 md:top-full md:mt-2 md:w-72 ${menuBg}`}
       >
         <li className="pt-1" role="presentation">
-          <span className="block px-4 pb-1 pt-2 text-xs font-bold uppercase tracking-widest text-rust-light">{SHOP_BY_LABEL}</span>
+          <span className={`block px-4 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.14em] ${labelColor}`}>{SHOP_BY_LABEL}</span>
         </li>
         {INDUSTRIES.map((p) => (
           <li key={p.href}>
-            <a
-              href={p.href}
-              onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center px-4 py-2 text-base hover:bg-white/10 hover:text-white"
-            >
+            <a href={p.href} onClick={() => setOpen(false)} className={`flex min-h-10 items-center px-4 py-1.5 text-sm transition-colors ${itemHover}`}>
               {p.label}
             </a>
           </li>
         ))}
-        <li className="mt-1 border-t border-cream/20 pt-1" role="presentation">
-          <span className="block px-4 pb-1 pt-2 text-xs font-bold uppercase tracking-widest text-rust-light">Products</span>
+        <li className={`mt-1.5 border-t pt-1.5 ${divider}`} role="presentation">
+          <span className={`block px-4 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.14em] ${labelColor}`}>Products</span>
         </li>
         {products.map((p) => (
           <li key={p.href}>
-            <a
-              href={p.href}
-              onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center px-4 py-2.5 text-base hover:bg-white/10 hover:text-white"
-            >
+            <a href={p.href} onClick={() => setOpen(false)} className={`flex min-h-10 items-center px-4 py-1.5 text-sm transition-colors ${itemHover}`}>
               {p.label}
             </a>
           </li>
         ))}
         <li>
-          <a
-            href="/quote/"
-            onClick={() => setOpen(false)}
-            className="flex min-h-11 items-center px-4 py-2.5 text-base hover:bg-white/10 hover:text-white"
-          >
+          <a href="/quote/" onClick={() => setOpen(false)} className={`flex min-h-10 items-center px-4 py-1.5 text-sm font-medium transition-colors ${labelColor} ${itemHover}`}>
             {MUCH_MORE_NAV}
           </a>
         </li>
-        <li className="mt-1 border-t border-cream/20 pt-1" role="presentation">
-          <span className="block px-4 pb-1 pt-2 text-xs font-bold uppercase tracking-widest text-rust-light">How it works</span>
+        <li className={`mt-1.5 border-t pt-1.5 ${divider}`} role="presentation">
+          <span className={`block px-4 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.14em] ${labelColor}`}>How it works</span>
         </li>
         {howItWorks.map((p) => (
           <li key={p.href}>
-            <a
-              href={p.href}
-              onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center px-4 py-2.5 text-base hover:bg-white/10 hover:text-white"
-            >
+            <a href={p.href} onClick={() => setOpen(false)} className={`flex min-h-10 items-center px-4 py-1.5 text-sm transition-colors ${itemHover}`}>
               {p.label}
             </a>
           </li>
         ))}
-        <li className="mt-1 border-t border-cream/20 pt-1 lg:hidden">
-          <a
-            href={signShops.href}
-            onClick={() => setOpen(false)}
-            className="flex min-h-11 items-center px-4 py-2.5 text-sm text-cream/85 hover:bg-white/10 hover:text-white"
-          >
+        <li className={`mt-1.5 border-t pt-1.5 lg:hidden ${divider}`}>
+          <a href={signShops.href} onClick={() => setOpen(false)} className={`flex min-h-10 items-center px-4 py-1.5 text-sm opacity-85 transition-colors ${itemHover}`}>
             {signShops.label}
           </a>
         </li>
@@ -218,50 +191,77 @@ function ProductsMenu() {
 export default function Header() {
   const slug = useProductSlug();
   const onClothing = usePathname() === "/clothing";
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
+
+  const linkCls =
+    "inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-2 py-2 text-xs font-medium tracking-[-0.01em] transition-colors hover:text-[#2997ff] sm:px-3 sm:text-sm";
+
   return (
-    <header className="sticky top-0 z-40 border-b-4 border-rust bg-charcoal text-cream">
-      <div className="mx-auto flex max-w-site items-center justify-between gap-2 px-4 py-3 min-[400px]:gap-4 sm:px-6">
-        <a
-          href="/"
-          className="flex shrink-0 items-center gap-3"
-          aria-label="The Signage Shed, back to top"
-        >
+    <header className={`glass-bar sticky top-0 z-40 border-b transition-colors duration-200 ${isDark ? "text-[#f5f5f7]" : "text-[#1d1d1f]"}`}>
+      <div className="mx-auto flex max-w-site items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
+        <a href="/" className="flex shrink-0 items-center gap-2.5" aria-label="The Signage Shed, back to top">
           <img
             src={asset("images/badge-96.webp")}
             srcSet={`${asset("images/badge-96.webp")} 1x, ${asset("images/badge-192.webp")} 2x`}
-            width={44}
-            height={44}
+            width={36}
+            height={36}
             alt="The Signage Shed badge"
-            className="h-11 w-11"
+            className="h-9 w-9 rounded-full"
           />
-          <span className="whitespace-nowrap font-display text-lg leading-none tracking-wide max-[459px]:sr-only sm:text-xl">
+          <span className="whitespace-nowrap text-base font-semibold tracking-[-0.02em] max-[480px]:sr-only sm:text-[17px]">
             The Signage Shed
           </span>
         </a>
         <nav aria-label="Main">
-          <ul className="flex items-center gap-1 text-sm font-semibold md:gap-2 md:text-base">
-            <ProductsMenu />
+          <ul className="flex items-center gap-0.5 sm:gap-1">
+            <ProductsMenu isDark={isDark} />
             <li>
               <a
                 href={CLOTHING_HREF}
                 aria-current={onClothing ? "page" : undefined}
-                className={`${linkClass} font-semibold${onClothing ? " text-white underline" : ""}`}
+                className={`${linkCls}${onClothing ? " text-[#2997ff]" : ""}`}
               >
                 Clothing
               </a>
             </li>
             {links.map((l) => (
               <li key={l.href} className={l.show}>
-                <a href={l.href} className={linkClass}>
+                <a href={l.href} className={linkCls}>
                   {l.label}
                 </a>
               </li>
             ))}
             <li>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+                aria-pressed={!isDark}
+                title={isDark ? "Light mode" : "Dark mode"}
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
+                  isDark
+                    ? "border-white/15 bg-white/[0.06] text-[#f5f5f7] hover:bg-white/[0.14]"
+                    : "border-black/10 bg-black/[0.04] text-[#1d1d1f] hover:bg-black/[0.09]"
+                }`}
+              >
+                {isDark ? (
+                  <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                  </svg>
+                ) : (
+                  <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                  </svg>
+                )}
+              </button>
+            </li>
+            <li>
               <a
                 href={quoteHref(slug)}
                 data-track="quote-header"
-                className="ml-1 inline-flex min-h-11 items-center whitespace-nowrap rounded-md bg-rust-dark px-3 text-sm font-semibold text-white hover:bg-rust-deeper md:px-4 md:text-base"
+                className="ml-1 inline-flex min-h-10 items-center whitespace-nowrap rounded-full bg-[#0071e3] px-3.5 text-xs font-medium text-white transition-all hover:bg-[#0077ed] active:scale-[0.97] sm:px-4 sm:text-sm"
               >
                 Get a quote
               </a>

@@ -434,21 +434,40 @@ export default function QuoteItem({
                 </label>
               )}
 
-              <label className={label}>
-                Quantity
-                <input
-                  name={`${p}Quantity`}
-                  type="number"
-                  inputMode="numeric"
-                  min={1}
-                  max={9999}
-                  step={1}
-                  required
-                  value={qtyText}
-                  onChange={(e) => setQtyText(e.target.value)}
-                  className={input}
-                />
-              </label>
+              <div className={label}>
+                <label htmlFor={`qty-${n}`}>Quantity</label>
+                <div className="mt-1 flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-label="Decrease quantity"
+                    onClick={() => setQtyText(String(Math.max(1, (Number.parseInt(qtyText, 10) || 1) - 1)))}
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-charcoal/20 bg-white text-lg font-semibold text-charcoal hover:border-rust-dark active:scale-95"
+                  >
+                    −
+                  </button>
+                  <input
+                    id={`qty-${n}`}
+                    name={`${p}Quantity`}
+                    type="number"
+                    inputMode="numeric"
+                    min={1}
+                    max={9999}
+                    step={1}
+                    required
+                    value={qtyText}
+                    onChange={(e) => setQtyText(e.target.value)}
+                    className={`${input} !mt-0 text-center tabular-nums`}
+                  />
+                  <button
+                    type="button"
+                    aria-label="Increase quantity"
+                    onClick={() => setQtyText(String(Math.min(9999, (Number.parseInt(qtyText, 10) || 0) + 1)))}
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-charcoal/20 bg-white text-lg font-semibold text-charcoal hover:border-rust-dark active:scale-95"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
               <DesignsField prefix={p} quantity={qty} />
               {product && spec && size && !(hidePricedEstimate && shown != null && each != null) && (
                 <div className="rounded-lg border-2 border-charcoal/10 bg-cream px-4 py-3 sm:col-span-2" aria-live="polite" data-item-estimate>

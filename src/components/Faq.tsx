@@ -1,6 +1,6 @@
 import { SHOP } from "../data/products";
 
-const link = "font-semibold text-rust-dark underline underline-offset-2";
+const link = "font-medium text-[#0066cc] underline underline-offset-4 hover:opacity-80";
 
 const allFaqs: { q: string; a: React.ReactNode }[] = [
   {
@@ -55,18 +55,42 @@ export default function Faq({ digital = false }: { digital?: boolean }) {
     digital ? f.q.startsWith("Digital products") || f.q.startsWith("I have a question") : !f.q.startsWith("Digital products"),
   );
   return (
-    <section id="faq" className="scroll-mt-20 py-16 sm:py-20">
+    <section
+      id="faq"
+      data-band={digital ? undefined : "light"}
+      className={`scroll-mt-20 py-24 sm:py-32 ${digital ? "" : "bg-[#f5f5f7] text-[#1d1d1f]"}`}
+    >
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <div className="rule mb-4" />
-        <h2 className="text-3xl sm:text-4xl">FAQ</h2>
-        <div data-faq className="mt-8 divide-y divide-charcoal/15 rounded-xl border border-charcoal/15 bg-white">
+        <p className={`text-xs font-semibold uppercase tracking-[0.16em] ${digital ? "text-[#2997ff]" : "text-[#0066cc]"}`}>
+          Questions
+        </p>
+        <h2 className="mt-3 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
+          Frequently asked.
+        </h2>
+        <div
+          data-faq
+          className={`mt-10 divide-y rounded-[24px] border ${
+            digital
+              ? "divide-charcoal/15 border-charcoal/15 bg-white"
+              : "divide-black/10 border-black/[0.08] bg-white shadow-[0_12px_36px_-24px_rgba(0,0,0,0.16)]"
+          }`}
+        >
           {faqs.map((f) => (
             <details key={f.q} className="group p-5 sm:p-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold tracking-[-0.015em] sm:text-lg [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <span aria-hidden className="text-2xl leading-none text-rust transition-transform group-open:rotate-45">+</span>
+                <span
+                  aria-hidden
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xl font-light transition-transform duration-200 group-open:rotate-45 ${
+                    digital ? "text-rust" : "bg-[#f5f5f7] text-[#0066cc]"
+                  }`}
+                >
+                  +
+                </span>
               </summary>
-              <p className="mt-3 leading-relaxed">{f.a}</p>
+              <p className={`mt-3 text-sm leading-relaxed sm:text-base ${digital ? "" : "text-[#6e6e73]"}`}>
+                {f.a}
+              </p>
             </details>
           ))}
         </div>
