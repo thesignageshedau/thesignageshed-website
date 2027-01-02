@@ -49,7 +49,7 @@ function QuoteOnlyPanel({ p }: { p: GearProduct }) {
         <h2 id={`${p.slug}-sizes`} className="text-3xl sm:text-4xl">
           Sizes and materials
         </h2>
-        <p className="mt-2 max-w-3xl text-lg">Fixed sizes, from A4 to 1200 × 2400mm.</p>
+        <p className="mt-2 max-w-3xl text-lg">{p.quoteOnlySizesLead ?? "Fixed sizes, from A4 to 1200 × 2400mm."}</p>
         <ul className="mt-5 flex flex-wrap gap-2" aria-label="Available sizes">
           {sizes.map((i) => (
             <li key={i.id} className="rounded-full border-2 border-charcoal/15 bg-white px-3 py-1.5 text-sm font-semibold">
@@ -69,7 +69,7 @@ function QuoteOnlyPanel({ p }: { p: GearProduct }) {
           {p.fromPerM2 ? (
             <>
               <span className="font-bold">{p.fromPerM2Lead ?? `From $${p.fromPerM2} per m².`}</span>{" "}
-              Enter a size below for an instant price on economy white vinyl, or tell us if you need premium or laminate and we'll confirm it in your quote.
+              {p.quoteOnlyBody ?? "Enter a size below for an instant price on economy white vinyl, or tell us if you need premium or laminate and we'll confirm it in your quote."}
             </>
           ) : (
             <>

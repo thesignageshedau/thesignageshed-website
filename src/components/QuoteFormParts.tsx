@@ -566,6 +566,7 @@ const PRODUCT_LABELS: Record<string, string> = {
   "car-magnets": "Car magnets",
   "business-cards": "Business cards",
   "printed-vinyl": "Printed self-adhesive vinyl",
+  "wall-murals": "Wall murals",
   "posters": "Posters",
   "foam-pvc-signs": "Foam PVC signs and counter cards",
   "window-clings": "Window clings",

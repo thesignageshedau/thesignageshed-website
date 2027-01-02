@@ -404,6 +404,59 @@ export const PRINTED_VINYL: GearProduct = {
 };
 
 
+// Wall murals. Preview 2 Jan 2027.
+// Supplier regular as-low-as rate inc GST, checked 2 Jan 2027: $54.65 per m2.
+// Rule A for this preview: 54.65 x 1.3 = 71.045, rounded UP to the next $5 = $75 per m2.
+// Rule B, not used on this preview: 54.65 / 0.7 = 78.07, rounded UP to the next $5 = $80 per m2.
+// No per-size price table and no custom-size calculator until the pricing rule and custom sizes are confirmed.
+export const WALL_MURALS: GearProduct = {
+  slug: "wall-murals",
+  eventName: "wall_murals",
+  subject: "Wall mural quote",
+  noun: "mural",
+  pageTitle: "Printed Wall Murals | The Signage Shed",
+  description: "Printed wall murals on removable adhesive wallpaper, made to your wall size for cafés, offices, shops and events. From $75 per m². Supplied ready to apply, delivered Australia-wide.",
+  eyebrow: "Printed wall murals, delivered Australia-wide",
+  heading: "Printed wall murals for cafés, offices and shops",
+  intro: "Full colour wall murals printed on removable adhesive wallpaper. We print your design to the size of your wall and deliver it ready to apply. The material has a matte, slightly textured finish, covers old colours, and can be peeled off later without leaving adhesive residue.",
+  teaserTitle: "Wall murals",
+  teaserText: "Printed removable adhesive wallpaper, made to your wall size.",
+  groups: [
+    { id: "mural", title: "Removable adhesive wallpaper", text: "Matte, slightly textured polyester with a full colour print. It sticks to most clean, smooth indoor walls and peels off without leaving adhesive residue." },
+  ],
+  bands: [{ label: "1", min: 1 }],
+  items: [
+    { id: "1200x1200", group: "mural", label: "Wall mural 1200 × 1200mm", short: "1200 × 1200mm", includes: "Removable adhesive wallpaper", price: [75] },
+    { id: "2000x1000", group: "mural", label: "Wall mural 2000 × 1000mm", short: "2000 × 1000mm", includes: "Removable adhesive wallpaper", price: [75] },
+    { id: "2000x2000", group: "mural", label: "Wall mural 2000 × 2000mm", short: "2000 × 2000mm", includes: "Removable adhesive wallpaper", price: [75] },
+    { id: "custom", group: "mural", label: "Wall mural, custom size", short: "Custom size to your wall", includes: "Removable adhesive wallpaper", price: [75] },
+  ],
+  quoteOnly: true,
+  fromPerM2: 75,
+  fromPerM2Lead: "Wall murals from $75 per m².",
+  quoteOnlySizesLead: "Made to your wall size, from 200mm up to 1300mm wide in one piece. Wider walls are supplied as drops.",
+  quoteOnlyBody: "Send us the width and height of your wall, and we'll email you a quote with freight included.",
+  notes: [
+    "Supplied ready to apply. We don't install murals.",
+    "Wider walls are printed as drops no more than 1200mm wide.",
+  ],
+  artwork: "Send your artwork at the finished wall size, or send us your logo, images and wording and we'll set it up for you to approve.",
+  faqs: [
+    { q: "Do you install wall murals?", a: "No. We print the mural and deliver it ready for you to apply. We don't visit or install." },
+    { q: "Can the mural be removed?", a: "Yes. The adhesive wallpaper peels off cleanly without leaving adhesive residue, so it suits both longer-term walls and shorter promotions." },
+    { q: "What if my wall is wider than one piece?", a: "One piece can be up to 1300mm wide. Wider walls are supplied as drops, placed side by side. Tell us the full wall size on the quote form." },
+    { q: "Does it need laminating?", a: "No. The material has a matte, slightly textured finish and is supplied without laminate." },
+    { q: "Will I see a proof before it's printed?", a: "Always. We send you a digital proof, and nothing is printed until you approve it in writing." },
+    { q: "How much is delivery?", a: "We'll email you a quote with freight included. Freight depends on the size and weight, and we quote it to your postcode." },
+    { q: "How do I pay?", a: "Request a quote and approve it, then pay by invoice once your artwork is approved. There's no checkout on the site." },
+  ],
+  hero: MOCKUPS.v4WallMuralCafe,
+  gallery: [MOCKUPS.v4WallMuralCafe, MOCKUPS.v4WallMuralOffice],
+  galleryHeading: "On a café wall or an office wall",
+  notesHint: "Wall width and height, where it will go, wording or design ideas",
+};
+
+
 // ---- More products (checked 26 Nov 2026) ----------------------------------------------------------
 // Supplier REGULAR calculator price inc GST for each exact quantity (sale prices ignored) ÷ 0.7, rounded UP to $5 for
 // the line, then UP to a whole dollar each (repriced 27 Nov 2026, same as the rest of the site); the tier total is that
@@ -670,4 +723,4 @@ export const ARCH_BANNERS: GearProduct = {
   notesHint: "Event date, ground surface, wording or design ideas",
 };
 
-export const NEW_PRODUCTS = [LIGHTBOX, BIG_HEADS, SEG_AFRAMES, BARRIERS, SELFIE_FRAMES, CAR_MAGNETS, BUSINESS_CARDS, PRINTED_VINYL, POSTERS, FOAM_PVC, WINDOW_CLINGS, X_BANNERS, FABRIC_CUBES, PRINTED_CHAIRS, ARCH_BANNERS] as const;
+export const NEW_PRODUCTS = [LIGHTBOX, BIG_HEADS, SEG_AFRAMES, BARRIERS, SELFIE_FRAMES, CAR_MAGNETS, BUSINESS_CARDS, PRINTED_VINYL, POSTERS, FOAM_PVC, WINDOW_CLINGS, X_BANNERS, FABRIC_CUBES, PRINTED_CHAIRS, ARCH_BANNERS, WALL_MURALS] as const;

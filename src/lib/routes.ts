@@ -31,6 +31,7 @@ export const GEAR_HREFS = {
   packs: "/packs/",
   "business-cards": "/business-cards/",
   "printed-vinyl": "/printed-vinyl/",
+  "wall-murals": "/wall-murals/",
   "posters": "/posters/",
   "foam-pvc-signs": "/foam-pvc-signs/",
   "window-clings": "/window-clings/",
