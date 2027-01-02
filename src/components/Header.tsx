@@ -67,6 +67,7 @@ const products: { href: string; label: string }[] = [
   { href: "/car-magnets/", label: "Car magnets" },
   { href: "/business-cards/", label: "Business cards" },
   { href: "/printed-vinyl/", label: "Printed vinyl stickers" },
+  { href: "/wall-murals/", label: "Wall murals" },
   { href: "/posters/", label: "Posters" },
   { href: "/foam-pvc-signs/", label: "Foam PVC signs and counter cards" },
   { href: "/window-clings/", label: "Window clings" },

@@ -21,7 +21,7 @@ import GearPage from "./components/GearPage";
 import EventGearTeaser from "./components/EventGearTeaser";
 import { ACM_SIGNS, BANNERS, FLAGS, GAZEBOS, RECTANGLE_FLAGS, STRETCH_FABRIC, TABLE_TOP_BANNERS, UMBRELLAS } from "./data/eventGear";
 import { PACKS } from "./data/packs";
-import { LIGHTBOX, BIG_HEADS, SEG_AFRAMES, BARRIERS, SELFIE_FRAMES, CAR_MAGNETS, BUSINESS_CARDS, PRINTED_VINYL, POSTERS, FOAM_PVC, WINDOW_CLINGS, X_BANNERS, FABRIC_CUBES, PRINTED_CHAIRS, ARCH_BANNERS } from "./data/newProducts";
+import { LIGHTBOX, BIG_HEADS, SEG_AFRAMES, BARRIERS, SELFIE_FRAMES, CAR_MAGNETS, BUSINESS_CARDS, PRINTED_VINYL, WALL_MURALS, POSTERS, FOAM_PVC, WINDOW_CLINGS, X_BANNERS, FABRIC_CUBES, PRINTED_CHAIRS, ARCH_BANNERS } from "./data/newProducts";
 import ProductGrid from "./components/ProductGrid";
 import HowItWorks from "./components/HowItWorks";
 import QuoteBar from "./components/QuoteBar";
@@ -84,6 +84,7 @@ type Route =
   | "packs"
   | "business-cards"
   | "printed-vinyl"
+  | "wall-murals"
   | "posters"
   | "foam-pvc-signs"
   | "window-clings"
@@ -137,6 +138,7 @@ const slugs = [
   "packs",
   "business-cards",
   "printed-vinyl",
+  "wall-murals",
   "posters",
   "foam-pvc-signs",
   "window-clings",
@@ -196,6 +198,7 @@ const PAGE_TITLES: Partial<Record<Route, string>> = {
   packs: PACKS.pageTitle,
   "business-cards": BUSINESS_CARDS.pageTitle,
   "printed-vinyl": PRINTED_VINYL.pageTitle,
+  "wall-murals": WALL_MURALS.pageTitle,
   "posters": POSTERS.pageTitle,
   "foam-pvc-signs": FOAM_PVC.pageTitle,
   "window-clings": WINDOW_CLINGS.pageTitle,
@@ -356,6 +359,8 @@ export default function App() {
           <GearPage key="business-cards" product={BUSINESS_CARDS} />
         ) : route === "printed-vinyl" ? (
           <GearPage key="printed-vinyl" product={PRINTED_VINYL} />
+        ) : route === "wall-murals" ? (
+          <GearPage key="wall-murals" product={WALL_MURALS} />
         ) : route === "posters" ? (
           <GearPage key="posters" product={POSTERS} />
         ) : route === "foam-pvc-signs" ? (

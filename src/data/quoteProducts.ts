@@ -22,6 +22,7 @@ export const QUOTE_PRODUCTS: { slug: string; label: string; optionHint: string }
   { slug: "car-magnets", label: "Car magnets", optionHint: "e.g. 600 × 300mm, pair" },
   { slug: "business-cards", label: "Business cards", optionHint: "e.g. luxury velvet, 500 cards" },
   { slug: "printed-vinyl", label: "Printed self-adhesive vinyl", optionHint: "e.g. A3, premium white" },
+  { slug: "wall-murals", label: "Wall murals", optionHint: "e.g. 2400 × 2000mm wall" },
   { slug: "posters", label: "Posters", optionHint: "e.g. A1, 10 posters" },
   { slug: "foam-pvc-signs", label: "Foam PVC signs and counter cards", optionHint: "e.g. A4 counter card, 5 pieces" },
   { slug: "window-clings", label: "Window clings", optionHint: "e.g. 600 × 900mm, 2 clings" },

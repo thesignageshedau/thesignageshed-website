@@ -69,6 +69,10 @@ export type GearProduct = {
   customKinds?: { kind: import("./customSize").AreaKind; label: string }[];
   customIntro?: string;
   customFinishing?: string;
+  /** Quote-only panel: line under "Sizes and materials". Defaults to the printed vinyl wording. */
+  quoteOnlySizesLead?: string;
+  /** Quote-only panel: sentence after the From price when there is no calculator. */
+  quoteOnlyBody?: string;
 };
 
 const BANDS_3 = [

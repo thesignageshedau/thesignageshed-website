@@ -75,6 +75,8 @@ export const MOCKUPS = {
   v4FabricCubes: { slug: "v4-fabric-cubes", title: "Fabric display cubes", alt: "Mockup of two printed fabric display cubes in cream and sage reading Your Brand, on the carpet of a bright foyer" },
   v4DirectorChairs: { slug: "v4-director-chairs", title: "Director's chairs", alt: "Mockup of two folding director's chairs with cream Your Brand backrests and sage seats, on the grass beside a sports oval", noSquare: true },
   v4DeckChairs: { slug: "v4-deck-chairs", title: "Deck chairs", alt: "Mockup of two aluminium deck chairs with cream and sage Your Brand slings, on a lawn at an outdoor market", noSquare: true },
+  v4WallMuralCafe: { slug: "v4-wall-mural-cafe", title: "Wall mural in a cafe", alt: "Mockup of a printed wall mural reading Your Brand, with sage squares and a sage band, covering a cafe wall behind timber tables" },
+  v4WallMuralOffice: { slug: "v4-wall-mural-office", title: "Wall mural in an office", alt: "Mockup of a printed wall mural reading Your Brand, with sage squares and a sage band, on an office reception wall above a timber desk" },
   v4Poster: { slug: "v4-poster", title: "Poster", alt: "Mockup of a cream and sage Your Brand poster on a white brick café wall beside a potted plant" },
   v4FoamPvc: { slug: "v4-foam-pvc", title: "Foam PVC sign and counter card", alt: "Mockup of a cream Your Brand foam PVC sign on an office wall, with a matching counter card standing on a timber desk", noSquare: true },
   v4WindowCling: { slug: "v4-window-cling", title: "Window cling", alt: "Mockup of a cream and sage Your Brand window cling on a boutique shop window, one corner lifted to show it peels off" },

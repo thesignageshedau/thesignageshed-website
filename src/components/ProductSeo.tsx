@@ -3,11 +3,11 @@ import * as CF from "../data/corfluteSigns";
 import * as AF from "../data/aFrames";
 import * as PB from "../data/pullUpBanners";
 import { ACM_SIGNS, FLAGS, RECTANGLE_FLAGS, STRETCH_FABRIC, TABLE_TOP_BANNERS, fromPrice, type GearProduct } from "../data/eventGear";
-import { LIGHTBOX, BIG_HEADS, SEG_AFRAMES, BARRIERS, SELFIE_FRAMES, CAR_MAGNETS, BUSINESS_CARDS, PRINTED_VINYL, POSTERS, FOAM_PVC, WINDOW_CLINGS, X_BANNERS, FABRIC_CUBES, PRINTED_CHAIRS, ARCH_BANNERS } from "../data/newProducts";
+import { LIGHTBOX, BIG_HEADS, SEG_AFRAMES, BARRIERS, SELFIE_FRAMES, CAR_MAGNETS, BUSINESS_CARDS, PRINTED_VINYL, WALL_MURALS, POSTERS, FOAM_PVC, WINDOW_CLINGS, X_BANNERS, FABRIC_CUBES, PRINTED_CHAIRS, ARCH_BANNERS } from "../data/newProducts";
 import { FROM_PER_M2 } from "../data/customSize";
 import { OG_IMAGES } from "../data/ogImages";
 
-export const SEO_SLUGS = ["pull-up-banners", "corflute-signs", "a-frames", "flags", "stretch-fabric-displays", "table-top-banners", "acm-signs", "rectangle-flags", "lightbox-displays", "big-head-cutouts", "seg-fabric-frames", "crowd-barriers", "selfie-frames", "car-magnets", "business-cards", "printed-vinyl", "posters", "foam-pvc-signs", "window-clings", "x-banner-stands", "fabric-display-cubes", "printed-chairs", "arch-banners"] as const;
+export const SEO_SLUGS = ["pull-up-banners", "corflute-signs", "a-frames", "flags", "stretch-fabric-displays", "table-top-banners", "acm-signs", "rectangle-flags", "lightbox-displays", "big-head-cutouts", "seg-fabric-frames", "crowd-barriers", "selfie-frames", "car-magnets", "business-cards", "printed-vinyl", "wall-murals", "posters", "foam-pvc-signs", "window-clings", "x-banner-stands", "fabric-display-cubes", "printed-chairs", "arch-banners"] as const;
 type Slug = (typeof SEO_SLUGS)[number];
 const gearPrices = (g: GearProduct) => g.items.flatMap((i) => [i.price[0]!, ...(i.priceWithAddon ? [i.priceWithAddon[0]!] : [])]);
 const SITE = "https://thesignageshed.au";
@@ -16,6 +16,7 @@ const SITE = "https://thesignageshed.au";
 const PER_M2_FROM: Partial<Record<Slug, number>> = {
   "acm-signs": FROM_PER_M2["acm-single"],
   "printed-vinyl": FROM_PER_M2.sav,
+  "wall-murals": 75,
 };
 
 const HERO_FALLBACK: Partial<Record<Slug, { slug: string }>> = {
@@ -27,6 +28,7 @@ const HERO_FALLBACK: Partial<Record<Slug, { slug: string }>> = {
   "car-magnets": CAR_MAGNETS.hero,
   "business-cards": BUSINESS_CARDS.hero,
   "printed-vinyl": PRINTED_VINYL.hero,
+  "wall-murals": WALL_MURALS.hero,
   "posters": POSTERS.hero,
   "foam-pvc-signs": FOAM_PVC.hero,
   "window-clings": WINDOW_CLINGS.hero,
@@ -84,6 +86,7 @@ const prices: Record<Slug, number[]> = {
   "car-magnets": gearPrices(CAR_MAGNETS),
   "business-cards": gearPrices(BUSINESS_CARDS),
   "printed-vinyl": [fromPrice(PRINTED_VINYL)],
+  "wall-murals": [75],
   "posters": gearPrices(POSTERS),
   "foam-pvc-signs": gearPrices(FOAM_PVC),
   "window-clings": gearPrices(WINDOW_CLINGS),
@@ -129,6 +132,7 @@ const INFO: Record<Slug, { name: string; description: string }> = {
   "printed-chairs": { name: "Printed director's chairs and deck chairs", description: PRINTED_CHAIRS.description },
   "arch-banners": { name: "Printed walk-through arch banners", description: ARCH_BANNERS.description },
   "printed-vinyl": { name: "Printed self-adhesive vinyl stickers and decals", description: PRINTED_VINYL.description },
+  "wall-murals": { name: "Printed wall murals", description: WALL_MURALS.description },
 };
 
 const RELATED: Record<Slug, { href: string; text: string }[]> = {
@@ -224,6 +228,11 @@ const RELATED: Record<Slug, { href: string; text: string }[]> = {
     { href: "/banners/", text: "Vinyl and mesh banners" },
     { href: "/acm-signs/", text: "ACM signs" },
     { href: "/car-magnets/", text: "Car magnets" },
+  ],
+  "wall-murals": [
+    { href: "/printed-vinyl/", text: "Printed vinyl stickers" },
+    { href: "/window-clings/", text: "Window clings" },
+    { href: "/acm-signs/", text: "ACM signs" },
   ],
   "posters": [
     { href: "/foam-pvc-signs/", text: "Foam PVC signs and counter cards" },

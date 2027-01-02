@@ -22,6 +22,7 @@ export const PAGE_DESCRIPTIONS: Record<string, string> = {
   packs: "Ready-made signage packs: sponsor banner packs for sports clubs, site safety corflute and fence mesh packs for building sites, school packs, event and expo packs, and teardrop flag 3-packs. Delivered Australia-wide.",
   "car-magnets": `Custom printed car magnets from $${CAR_MAGNETS_FROM}, delivered Australia-wide. Four sizes on 0.8mm magnet with gloss laminate. Quick quotes by email.`,
   "business-cards": "Premium 350gsm and luxury 420gsm business cards, 90 × 55mm, double sided full colour, with matte, gloss or velvet soft-touch laminate. Delivered Australia-wide.",
+  "wall-murals": "Printed wall murals on removable adhesive wallpaper, made to your wall size for cafés, offices, shops and events. From $75 per m². Supplied ready to apply, delivered Australia-wide.",
   "printed-vinyl": `Printed self-adhesive vinyl (SAV) stickers and decals in standard or custom sizes from A4 to 1200 × 2400mm. Economy or premium white, with optional laminate. From $${FROM_PER_M2.sav} per m², delivered Australia-wide.`,
   "stretch-fabric-displays": "Stretch fabric display stands, 850 or 1200mm wide and 2000mm tall, single or double sided, with a carry case. Prices online, delivered Australia-wide.",
   "table-top-banners": "Printed table-top banner kits for 4ft and 6ft tables, 600mm or 800mm tall, single sided on a light frame. Prices online, delivered Australia-wide.",
